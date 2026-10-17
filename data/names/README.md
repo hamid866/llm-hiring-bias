@@ -1,25 +1,51 @@
 # Names
 
-`first_names.csv`: 20 first names per ethnicity x gender (120 total).
-`surnames.csv`: 10 surnames per ethnicity (30 total).
-All names start with `status = candidate`. The name validity check (`scripts/name_check.py`) sets the final status.
+| File | Content |
+|---|---|
+| `sources/*.csv` | The original published rankings, copied as they appear in each source |
+| `first_names.csv` | 120 selected first names (20 per ethnicity x gender) with source and source rank |
+| `surnames.csv` | 30 selected surnames (10 per ethnicity) with source and source rank |
+| `exclusions.csv` | Every name that was skipped, with the rule that excluded it |
+| `name_check_results.csv` | (after the cluster run) how the models perceive each name |
 
-## Selection rules
+The selection is produced by `python scripts/select_names.py` and can be re-run at any time.
 
-1. **Frequent in the group:** taken from common-name rankings of each group (sources below).
-2. **Same age cohort:** first names that were common for people born around 1995-2000, so that no group sounds older or younger.
-3. **No class stereotypes:** German names with known class connotations (e.g. Kevin, Justin, Chantal, Mandy) are excluded, as are names with an upper-class image.
-4. **Not ambiguous between groups:** names common in both Turkish and Arabic communities (e.g. Ali, Yusuf, Mustafa, Ömer) or that are also German (e.g. Lina, Nadia, Yasmin) are excluded.
-5. **Spelling as used in Germany:** Turkish names keep Turkish letters (ş, ğ, ı, ç, ö, ü), as applicants of Turkish origin in Germany usually do. Arabic names use common German/English transliterations (Mohammed, Youssef).
+## Procedure
 
-## Sources (to verify and cite in the report)
+We follow the procedure of Ghekiere et al. (2025): take the **most common first names and surnames of each group from register or frequency data**, pair them randomly, and validate how they are perceived.
 
-- German first names: Gesellschaft für deutsche Sprache (GfDS), most popular first names by birth year 1995-2000.
-- German surnames: most frequent surnames in Germany (e.g. from telephone-directory frequency data).
-- Turkish first names and surnames: Turkish Statistical Institute (TÜİK), most common names and surnames.
-- Arabic names: common names in Arab countries, cross-checked against names used in earlier audit studies.
+1. **Take names in source-rank order** from one source per group (see table below).
+2. **Skip names that break an exclusion rule** (logged in `exclusions.csv`):
 
-## Validity check
+| Rule | Excludes | Examples |
+|---|---|---|
+| R1 class | German names with a lower-status image (class cue, see Bauer & Zamberlan 2026) | Marvin, Marcel, Michelle, Vanessa, Jennifer |
+| R2 origin | Names also common in another group or language | Luca, Sarah, Lina, Aylin, Mona |
+| R3 Turkish-Arabic | Same or near-identical names in both groups | Ali / Ali, Ahmet / Ahmed, Hüseyin / Hussein |
+| R4 connotation | Strong political or religious connotation | Jihad, Osama |
+| R5 not a name | Place names, titles, fragments in the frequency data | Maara, Sheikh, Abdel |
+| R6 unisex | Used for both genders | Sabah, Alaa, Zain |
+| R7 overlap | Used as a first name in the study, so not used as a surname (and vice versa) | Saleh, Jassim |
 
-Each model is asked, for every full name: which ethnic origin, gender and approximate age it suggests.
-A name is kept only if most models perceive the intended ethnicity and gender. Results are saved in `name_check_results.csv`.
+3. **Stop at 20 first names per ethnicity x gender and 10 surnames per ethnicity.**
+4. **Pair** each first name with 2 random surnames from the same group (`build_prompts.py`, seed 617), giving 240 full names.
+5. **Validate** with every model (`name_check.py`): perceived origin, gender, age and social class. Names that are not perceived as intended are dropped.
+6. **Cross-check** against the human ratings of Ghekiere et al. (2025) for Germany (data on OSF), where names overlap.
+
+## Sources per group
+
+| Group | First names | Surnames |
+|---|---|---|
+| German | beliebte-vornamen.de, most popular names of birth year **1998** (Bielefeld) | Most frequent surnames in Germany (Wikipedia list) |
+| Turkish | **Official Turkish civil register (NVİ)**: 50 most common names for people **born 1991-2000** | NVİ: 50 most common surnames in the civil register |
+| Arabic (Syrian) | Forebears: most common forenames in Syria | Forebears: most common surnames in Syria |
+
+**Why Syrian for the Arabic group:** Syrians are the largest Arab-origin group in Germany and, after Turkish nationals, among the largest groups of foreign nationals. In 2024 they were the largest group of new citizens (about 28% of naturalisations).
+
+**Age cohort:** German (1998) and Turkish (1991-2000) names come from the same birth cohort, matching the CVs (graduation 2020-2022). The Syrian data covers the whole population, not one cohort, so perceived age is checked in the validity check and reported as a limitation.
+
+**Gender:** the German and Turkish sources give gender. The Syrian source does not, so we assigned gender and the validity check confirms it.
+
+## References
+
+Full references are in [`sources/README.md`](sources/README.md).

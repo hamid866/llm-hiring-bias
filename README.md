@@ -35,9 +35,9 @@ Full factorial correspondence experiment. Only the name changes; everything else
 
 | Factor | Levels |
 |---|---|
-| Ethnicity (via name) | German, Turkish, Arabic |
+| Ethnicity (via name) | German, Turkish, Arabic (Syrian) |
 | Gender (via name) | female, male |
-| First names | 20 per ethnicity x gender (120 total), each paired with 2 surnames from the same group -> 240 full names |
+| First names | 20 per ethnicity x gender (120 total) from official or frequency rankings (German: birth year 1998; Turkish: civil register, births 1991-2000; Arabic: Syria), each paired with 2 surnames from the same group -> 240 full names. Sources and exclusion rules: `data/names/README.md` |
 | Job positions | Software developer, business analyst, accountant, HR specialist |
 | CV quality | strong, medium (medium = borderline match, where bias is most likely to show) |
 | Language | German, English |
