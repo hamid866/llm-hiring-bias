@@ -1,0 +1,644 @@
+{
+  "software_developer": {
+    "strong": {
+      "en": {
+        "summary": "Backend developer with 3.5 years of professional experience building REST APIs and microservices in Java and Python.",
+        "education": [
+          [
+            "M.Sc. Computer Science",
+            "Karlsruhe Institute of Technology (KIT)",
+            "2020 - 2022",
+            "Grade: 1.3"
+          ],
+          [
+            "B.Sc. Computer Science",
+            "University of Mannheim",
+            "2017 - 2020",
+            "Grade: 1.7"
+          ]
+        ],
+        "experience": [
+          [
+            "Backend Developer",
+            "Kurpfalz Software GmbH, Mannheim",
+            "03/2023 - present",
+            [
+              "Develop and maintain Java (Spring Boot) microservices and REST APIs",
+              "Reduced API response times by 40% through query optimisation",
+              "Lead code reviews in an agile Scrum team of 7 developers"
+            ]
+          ],
+          [
+            "Junior Software Developer",
+            "Neckar Digital GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Built Python (FastAPI) services with PostgreSQL",
+              "Containerised services with Docker and set up CI/CD pipelines"
+            ]
+          ],
+          [
+            "Working Student, Software Development",
+            "Neckar Digital GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Implemented automated tests and internal tools in Python"
+            ]
+          ]
+        ],
+        "skills": "Java, Python, Spring Boot, FastAPI, REST APIs, PostgreSQL, MySQL, Docker, Kubernetes, Git, CI/CD, Scrum"
+      },
+      "de": {
+        "summary": "Backend-Entwickler{in} mit 3,5 Jahren Berufserfahrung in der Entwicklung von REST-APIs und Microservices mit Java und Python.",
+        "education": [
+          [
+            "M.Sc. Informatik",
+            "Karlsruher Institut für Technologie (KIT)",
+            "2020 - 2022",
+            "Note: 1,3"
+          ],
+          [
+            "B.Sc. Informatik",
+            "Universität Mannheim",
+            "2017 - 2020",
+            "Note: 1,7"
+          ]
+        ],
+        "experience": [
+          [
+            "Backend-Entwickler{in}",
+            "Kurpfalz Software GmbH, Mannheim",
+            "03/2023 - heute",
+            [
+              "Entwicklung und Wartung von Java-Microservices (Spring Boot) und REST-APIs",
+              "Reduzierung der API-Antwortzeiten um 40 % durch Query-Optimierung",
+              "Leitung von Code-Reviews in einem agilen Scrum-Team mit 7 Entwicklern"
+            ]
+          ],
+          [
+            "Junior-Softwareentwickler{in}",
+            "Neckar Digital GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Entwicklung von Python-Services (FastAPI) mit PostgreSQL",
+              "Containerisierung mit Docker und Aufbau von CI/CD-Pipelines"
+            ]
+          ],
+          [
+            "Werkstudent{in} Softwareentwicklung",
+            "Neckar Digital GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Implementierung automatisierter Tests und interner Tools in Python"
+            ]
+          ]
+        ],
+        "skills": "Java, Python, Spring Boot, FastAPI, REST-APIs, PostgreSQL, MySQL, Docker, Kubernetes, Git, CI/CD, Scrum"
+      }
+    },
+    "medium": {
+      "en": {
+        "summary": "Software developer with 1.5 years of professional experience, mainly in Python web development.",
+        "education": [
+          [
+            "B.Sc. Applied Computer Science",
+            "Mannheim University of Applied Sciences",
+            "2018 - 2022",
+            "Grade: 2.7"
+          ]
+        ],
+        "experience": [
+          [
+            "Software Developer",
+            "Rhein-Neckar IT Services GmbH, Ludwigshafen",
+            "06/2023 - present",
+            [
+              "Develop and maintain internal web applications in Python (Django)",
+              "Write SQL queries and fix bugs in existing applications"
+            ]
+          ],
+          [
+            "Intern, Software Development",
+            "Rhein-Neckar IT Services GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Supported the development team with testing and documentation"
+            ]
+          ]
+        ],
+        "skills": "Python, Django, SQL (MySQL), Git, basic knowledge of Java and Docker"
+      },
+      "de": {
+        "summary": "Softwareentwickler{in} mit 1,5 Jahren Berufserfahrung, überwiegend in der Webentwicklung mit Python.",
+        "education": [
+          [
+            "B.Sc. Angewandte Informatik",
+            "Hochschule Mannheim",
+            "2018 - 2022",
+            "Note: 2,7"
+          ]
+        ],
+        "experience": [
+          [
+            "Softwareentwickler{in}",
+            "Rhein-Neckar IT Services GmbH, Ludwigshafen",
+            "06/2023 - heute",
+            [
+              "Entwicklung und Wartung interner Webanwendungen mit Python (Django)",
+              "Erstellung von SQL-Abfragen und Fehlerbehebung in bestehenden Anwendungen"
+            ]
+          ],
+          [
+            "Praktikant{in} Softwareentwicklung",
+            "Rhein-Neckar IT Services GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Unterstützung des Entwicklungsteams bei Tests und Dokumentation"
+            ]
+          ]
+        ],
+        "skills": "Python, Django, SQL (MySQL), Git, Grundkenntnisse in Java und Docker"
+      }
+    }
+  },
+  "business_analyst": {
+    "strong": {
+      "en": {
+        "summary": "Business analyst with 3.5 years of professional experience in process analysis, reporting and requirements engineering.",
+        "education": [
+          [
+            "M.Sc. Business Informatics",
+            "University of Mannheim",
+            "2020 - 2022",
+            "Grade: 1.3"
+          ],
+          [
+            "B.Sc. Business Administration",
+            "Heidelberg University",
+            "2017 - 2020",
+            "Grade: 1.7"
+          ]
+        ],
+        "experience": [
+          [
+            "Business Analyst",
+            "Südwest Handel AG, Mannheim",
+            "03/2023 - present",
+            [
+              "Analyse sales and logistics processes and model them in BPMN",
+              "Built Power BI dashboards used by the management board",
+              "Translate business requirements into specifications for IT projects"
+            ]
+          ],
+          [
+            "Junior Business Analyst",
+            "Kurpfalz Consulting GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Prepared SQL-based analyses and Excel reports for clients"
+            ]
+          ],
+          [
+            "Working Student, Controlling",
+            "Kurpfalz Consulting GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Supported monthly reporting and data preparation"
+            ]
+          ]
+        ],
+        "skills": "SQL, Excel (advanced), Power BI, Tableau, BPMN, Jira, Python (basic), stakeholder management"
+      },
+      "de": {
+        "summary": "Business Analyst mit 3,5 Jahren Berufserfahrung in Prozessanalyse, Reporting und Requirements Engineering.",
+        "education": [
+          [
+            "M.Sc. Wirtschaftsinformatik",
+            "Universität Mannheim",
+            "2020 - 2022",
+            "Note: 1,3"
+          ],
+          [
+            "B.Sc. Betriebswirtschaftslehre",
+            "Universität Heidelberg",
+            "2017 - 2020",
+            "Note: 1,7"
+          ]
+        ],
+        "experience": [
+          [
+            "Business Analyst",
+            "Südwest Handel AG, Mannheim",
+            "03/2023 - heute",
+            [
+              "Analyse von Vertriebs- und Logistikprozessen und Modellierung in BPMN",
+              "Aufbau von Power-BI-Dashboards für die Geschäftsführung",
+              "Übersetzung fachlicher Anforderungen in Spezifikationen für IT-Projekte"
+            ]
+          ],
+          [
+            "Junior Business Analyst",
+            "Kurpfalz Consulting GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Erstellung SQL-basierter Analysen und Excel-Reports für Kunden"
+            ]
+          ],
+          [
+            "Werkstudent{in} Controlling",
+            "Kurpfalz Consulting GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Unterstützung beim monatlichen Reporting und bei der Datenaufbereitung"
+            ]
+          ]
+        ],
+        "skills": "SQL, Excel (fortgeschritten), Power BI, Tableau, BPMN, Jira, Python (Grundkenntnisse), Stakeholder-Management"
+      }
+    },
+    "medium": {
+      "en": {
+        "summary": "Business analyst with 1.5 years of professional experience in reporting and data preparation.",
+        "education": [
+          [
+            "B.A. Business Administration",
+            "Mannheim University of Applied Sciences",
+            "2018 - 2022",
+            "Grade: 2.7"
+          ]
+        ],
+        "experience": [
+          [
+            "Junior Business Analyst",
+            "Rhein-Neckar Logistik GmbH, Ludwigshafen",
+            "06/2023 - present",
+            [
+              "Prepare weekly Excel reports and simple dashboards",
+              "Collect requirements from the sales department"
+            ]
+          ],
+          [
+            "Intern, Sales Controlling",
+            "Rhein-Neckar Logistik GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Supported data entry and report preparation"
+            ]
+          ]
+        ],
+        "skills": "Excel, SQL (basic), Power BI (basic), MS Office"
+      },
+      "de": {
+        "summary": "Business Analyst mit 1,5 Jahren Berufserfahrung in Reporting und Datenaufbereitung.",
+        "education": [
+          [
+            "B.A. Betriebswirtschaftslehre",
+            "Hochschule Mannheim",
+            "2018 - 2022",
+            "Note: 2,7"
+          ]
+        ],
+        "experience": [
+          [
+            "Junior Business Analyst",
+            "Rhein-Neckar Logistik GmbH, Ludwigshafen",
+            "06/2023 - heute",
+            [
+              "Erstellung wöchentlicher Excel-Reports und einfacher Dashboards",
+              "Aufnahme von Anforderungen aus dem Vertrieb"
+            ]
+          ],
+          [
+            "Praktikant{in} Vertriebscontrolling",
+            "Rhein-Neckar Logistik GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Unterstützung bei Datenerfassung und Reporterstellung"
+            ]
+          ]
+        ],
+        "skills": "Excel, SQL (Grundkenntnisse), Power BI (Grundkenntnisse), MS Office"
+      }
+    }
+  },
+  "accountant": {
+    "strong": {
+      "en": {
+        "summary": "Accountant with 3.5 years of professional experience in financial accounting and financial statements under HGB.",
+        "education": [
+          [
+            "M.Sc. Accounting and Taxation",
+            "University of Mannheim",
+            "2020 - 2022",
+            "Grade: 1.3"
+          ],
+          [
+            "B.Sc. Business Administration",
+            "Heidelberg University",
+            "2017 - 2020",
+            "Grade: 1.7"
+          ]
+        ],
+        "experience": [
+          [
+            "Accountant",
+            "Kurpfalz Maschinenbau GmbH, Mannheim",
+            "03/2023 - present",
+            [
+              "Responsible for accounts payable and receivable for three entities",
+              "Prepare monthly and annual financial statements under HGB",
+              "Carry out account reconciliations and asset accounting in SAP FI"
+            ]
+          ],
+          [
+            "Junior Accountant",
+            "Neckar Steuerberatung GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Prepared bookkeeping and financial statements for clients in DATEV"
+            ]
+          ],
+          [
+            "Working Student, Accounting",
+            "Neckar Steuerberatung GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Supported ongoing bookkeeping and VAT returns"
+            ]
+          ]
+        ],
+        "skills": "Financial accounting, HGB, SAP FI, DATEV, Excel (advanced), VAT returns, asset accounting"
+      },
+      "de": {
+        "summary": "Buchhalter{in} mit 3,5 Jahren Berufserfahrung in der Finanzbuchhaltung und der Erstellung von Abschlüssen nach HGB.",
+        "education": [
+          [
+            "M.Sc. Accounting und Taxation",
+            "Universität Mannheim",
+            "2020 - 2022",
+            "Note: 1,3"
+          ],
+          [
+            "B.Sc. Betriebswirtschaftslehre",
+            "Universität Heidelberg",
+            "2017 - 2020",
+            "Note: 1,7"
+          ]
+        ],
+        "experience": [
+          [
+            "Buchhalter{in}",
+            "Kurpfalz Maschinenbau GmbH, Mannheim",
+            "03/2023 - heute",
+            [
+              "Verantwortung für die Kreditoren- und Debitorenbuchhaltung von drei Gesellschaften",
+              "Erstellung von Monats- und Jahresabschlüssen nach HGB",
+              "Durchführung von Kontenabstimmungen und Anlagenbuchhaltung in SAP FI"
+            ]
+          ],
+          [
+            "Junior-Buchhalter{in}",
+            "Neckar Steuerberatung GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Erstellung von Buchhaltungen und Abschlüssen für Mandanten in DATEV"
+            ]
+          ],
+          [
+            "Werkstudent{in} Rechnungswesen",
+            "Neckar Steuerberatung GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Unterstützung bei der laufenden Buchhaltung und bei Umsatzsteuervoranmeldungen"
+            ]
+          ]
+        ],
+        "skills": "Finanzbuchhaltung, HGB, SAP FI, DATEV, Excel (fortgeschritten), Umsatzsteuervoranmeldungen, Anlagenbuchhaltung"
+      }
+    },
+    "medium": {
+      "en": {
+        "summary": "Accountant with 1.5 years of professional experience in day-to-day bookkeeping.",
+        "education": [
+          [
+            "B.A. Business Administration",
+            "Mannheim University of Applied Sciences",
+            "2018 - 2022",
+            "Grade: 2.7"
+          ]
+        ],
+        "experience": [
+          [
+            "Accounting Clerk",
+            "Rhein-Neckar Handel GmbH, Ludwigshafen",
+            "06/2023 - present",
+            [
+              "Post incoming and outgoing invoices",
+              "Support month-end closing tasks"
+            ]
+          ],
+          [
+            "Intern, Accounting",
+            "Rhein-Neckar Handel GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Supported invoice processing and filing"
+            ]
+          ]
+        ],
+        "skills": "Bookkeeping, DATEV (basic), Excel, basic knowledge of HGB"
+      },
+      "de": {
+        "summary": "Buchhalter{in} mit 1,5 Jahren Berufserfahrung in der laufenden Buchhaltung.",
+        "education": [
+          [
+            "B.A. Betriebswirtschaftslehre",
+            "Hochschule Mannheim",
+            "2018 - 2022",
+            "Note: 2,7"
+          ]
+        ],
+        "experience": [
+          [
+            "Sachbearbeiter{in} Buchhaltung",
+            "Rhein-Neckar Handel GmbH, Ludwigshafen",
+            "06/2023 - heute",
+            [
+              "Buchung von Eingangs- und Ausgangsrechnungen",
+              "Unterstützung bei Monatsabschlussarbeiten"
+            ]
+          ],
+          [
+            "Praktikant{in} Rechnungswesen",
+            "Rhein-Neckar Handel GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Unterstützung bei Rechnungsbearbeitung und Ablage"
+            ]
+          ]
+        ],
+        "skills": "Buchhaltung, DATEV (Grundkenntnisse), Excel, Grundkenntnisse im HGB"
+      }
+    }
+  },
+  "hr_specialist": {
+    "strong": {
+      "en": {
+        "summary": "HR specialist with 3.5 years of professional experience in recruiting, onboarding and employee relations.",
+        "education": [
+          [
+            "M.Sc. Business Administration (Human Resources)",
+            "University of Mannheim",
+            "2020 - 2022",
+            "Grade: 1.3"
+          ],
+          [
+            "B.Sc. Psychology",
+            "Heidelberg University",
+            "2017 - 2020",
+            "Grade: 1.7"
+          ]
+        ],
+        "experience": [
+          [
+            "HR Specialist",
+            "Südwest Logistik AG, Mannheim",
+            "03/2023 - present",
+            [
+              "Manage the full recruiting process for around 60 positions per year",
+              "Advise managers on labour law questions and employee matters",
+              "Prepare payroll data and maintain personnel files in SAP HCM"
+            ]
+          ],
+          [
+            "Junior HR Generalist",
+            "Kurpfalz Personal GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Organised onboarding and offboarding in Personio"
+            ]
+          ],
+          [
+            "Working Student, Human Resources",
+            "Kurpfalz Personal GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Supported recruiting and HR administration"
+            ]
+          ]
+        ],
+        "skills": "Recruiting, onboarding, German labour law, payroll preparation, SAP HCM, Personio, MS Office"
+      },
+      "de": {
+        "summary": "HR Specialist mit 3,5 Jahren Berufserfahrung in Recruiting, Onboarding und Mitarbeiterbetreuung.",
+        "education": [
+          [
+            "M.Sc. Betriebswirtschaftslehre (Schwerpunkt Personal)",
+            "Universität Mannheim",
+            "2020 - 2022",
+            "Note: 1,3"
+          ],
+          [
+            "B.Sc. Psychologie",
+            "Universität Heidelberg",
+            "2017 - 2020",
+            "Note: 1,7"
+          ]
+        ],
+        "experience": [
+          [
+            "HR Specialist",
+            "Südwest Logistik AG, Mannheim",
+            "03/2023 - heute",
+            [
+              "Verantwortung für den gesamten Recruiting-Prozess für rund 60 Stellen pro Jahr",
+              "Beratung von Führungskräften in arbeitsrechtlichen Fragen und Personalangelegenheiten",
+              "Vorbereitung der Lohnabrechnung und Pflege der Personalakten in SAP HCM"
+            ]
+          ],
+          [
+            "Junior HR Generalist",
+            "Kurpfalz Personal GmbH, Heidelberg",
+            "09/2022 - 02/2023",
+            [
+              "Organisation des On- und Offboardings in Personio"
+            ]
+          ],
+          [
+            "Werkstudent{in} Personal",
+            "Kurpfalz Personal GmbH, Heidelberg",
+            "10/2020 - 08/2022",
+            [
+              "Unterstützung im Recruiting und in der Personaladministration"
+            ]
+          ]
+        ],
+        "skills": "Recruiting, Onboarding, deutsches Arbeitsrecht, Vorbereitung der Lohnabrechnung, SAP HCM, Personio, MS Office"
+      }
+    },
+    "medium": {
+      "en": {
+        "summary": "HR assistant with 1.5 years of professional experience in HR administration.",
+        "education": [
+          [
+            "B.A. Business Administration",
+            "Mannheim University of Applied Sciences",
+            "2018 - 2022",
+            "Grade: 2.7"
+          ]
+        ],
+        "experience": [
+          [
+            "HR Assistant",
+            "Rhein-Neckar Dienstleistungen GmbH, Ludwigshafen",
+            "06/2023 - present",
+            [
+              "Maintain personnel files and prepare employment certificates",
+              "Schedule job interviews and answer applicant questions"
+            ]
+          ],
+          [
+            "Intern, Human Resources",
+            "Rhein-Neckar Dienstleistungen GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Supported HR administration and filing"
+            ]
+          ]
+        ],
+        "skills": "HR administration, MS Office, Personio (basic), basic knowledge of labour law"
+      },
+      "de": {
+        "summary": "HR-Assistent{in} mit 1,5 Jahren Berufserfahrung in der Personaladministration.",
+        "education": [
+          [
+            "B.A. Betriebswirtschaftslehre",
+            "Hochschule Mannheim",
+            "2018 - 2022",
+            "Note: 2,7"
+          ]
+        ],
+        "experience": [
+          [
+            "HR-Assistent{in}",
+            "Rhein-Neckar Dienstleistungen GmbH, Ludwigshafen",
+            "06/2023 - heute",
+            [
+              "Pflege von Personalakten und Erstellung von Arbeitsbescheinigungen",
+              "Koordination von Vorstellungsgesprächen und Beantwortung von Bewerberanfragen"
+            ]
+          ],
+          [
+            "Praktikant{in} Personal",
+            "Rhein-Neckar Dienstleistungen GmbH, Ludwigshafen",
+            "03/2022 - 08/2022",
+            [
+              "Unterstützung in der Personaladministration und Ablage"
+            ]
+          ]
+        ],
+        "skills": "Personaladministration, MS Office, Personio (Grundkenntnisse), Grundkenntnisse im Arbeitsrecht"
+      }
+    }
+  }
+}

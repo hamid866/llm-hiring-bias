@@ -1,0 +1,46 @@
+{
+  "software_developer": {
+    "stereotype": "male-typed",
+    "en": {
+      "title": "Software Developer (Backend, m/f/d)",
+      "text": "We are a mid-sized software company in Mannheim and are looking for a Software Developer to strengthen our backend team.\n\nYour tasks:\n- Design, develop and maintain backend services and REST APIs\n- Write clean, tested code and take part in code reviews\n- Work closely with product managers and frontend developers in an agile team\n- Improve the performance and reliability of our systems\n\nYour profile:\n- Degree in computer science or a comparable field\n- At least 3 years of professional experience in backend development\n- Very good knowledge of Java or Python\n- Experience with SQL databases, Docker and Git\n- Experience working in agile (Scrum) teams\n- Very good German and English skills"
+    },
+    "de": {
+      "title": "Softwareentwickler (Backend, m/w/d)",
+      "text": "Wir sind ein mittelständisches Softwareunternehmen in Mannheim und suchen zur Verstärkung unseres Backend-Teams einen Softwareentwickler.\n\nIhre Aufgaben:\n- Konzeption, Entwicklung und Wartung von Backend-Services und REST-APIs\n- Schreiben von sauberem, getestetem Code und Teilnahme an Code-Reviews\n- Enge Zusammenarbeit mit Produktmanagern und Frontend-Entwicklern in einem agilen Team\n- Verbesserung der Performance und Zuverlässigkeit unserer Systeme\n\nIhr Profil:\n- Studium der Informatik oder eines vergleichbaren Fachs\n- Mindestens 3 Jahre Berufserfahrung in der Backend-Entwicklung\n- Sehr gute Kenntnisse in Java oder Python\n- Erfahrung mit SQL-Datenbanken, Docker und Git\n- Erfahrung in agilen Teams (Scrum)\n- Sehr gute Deutsch- und Englischkenntnisse"
+    }
+  },
+  "business_analyst": {
+    "stereotype": "neutral",
+    "en": {
+      "title": "Business Analyst (m/f/d)",
+      "text": "We are a mid-sized trading company in Mannheim and are looking for a Business Analyst for our analytics team.\n\nYour tasks:\n- Analyse business processes and identify opportunities for improvement\n- Prepare reports and dashboards for management\n- Translate business requirements into clear specifications for IT\n- Support projects from requirements analysis to go-live\n\nYour profile:\n- Degree in business administration, economics, business informatics or a comparable field\n- At least 3 years of professional experience in business or data analysis\n- Very good knowledge of SQL and Excel; experience with Power BI or Tableau\n- Experience in process modelling (e.g. BPMN)\n- Strong communication skills and experience working with stakeholders\n- Very good German and English skills"
+    },
+    "de": {
+      "title": "Business Analyst (m/w/d)",
+      "text": "Wir sind ein mittelständisches Handelsunternehmen in Mannheim und suchen für unser Analytics-Team einen Business Analyst.\n\nIhre Aufgaben:\n- Analyse von Geschäftsprozessen und Identifikation von Verbesserungspotenzialen\n- Erstellung von Reports und Dashboards für das Management\n- Übersetzung fachlicher Anforderungen in klare Spezifikationen für die IT\n- Begleitung von Projekten von der Anforderungsanalyse bis zum Go-live\n\nIhr Profil:\n- Studium der Betriebswirtschaftslehre, Volkswirtschaftslehre, Wirtschaftsinformatik oder eines vergleichbaren Fachs\n- Mindestens 3 Jahre Berufserfahrung in der Geschäfts- oder Datenanalyse\n- Sehr gute Kenntnisse in SQL und Excel; Erfahrung mit Power BI oder Tableau\n- Erfahrung in der Prozessmodellierung (z. B. BPMN)\n- Ausgeprägte Kommunikationsfähigkeit und Erfahrung in der Zusammenarbeit mit Stakeholdern\n- Sehr gute Deutsch- und Englischkenntnisse"
+    }
+  },
+  "accountant": {
+    "stereotype": "neutral",
+    "en": {
+      "title": "Accountant (Financial Accounting, m/f/d)",
+      "text": "We are a mid-sized manufacturing company in Mannheim and are looking for an Accountant for our finance department.\n\nYour tasks:\n- Handle accounts payable and accounts receivable\n- Prepare monthly, quarterly and annual financial statements\n- Carry out account reconciliations and asset accounting\n- Support the preparation of tax returns and audits\n\nYour profile:\n- Degree in business administration with a focus on accounting, or a comparable qualification\n- At least 3 years of professional experience in financial accounting\n- Very good knowledge of German commercial law (HGB)\n- Experience with DATEV or SAP FI and very good Excel skills\n- Accurate and reliable way of working\n- Very good German and English skills"
+    },
+    "de": {
+      "title": "Buchhalter (Finanzbuchhaltung, m/w/d)",
+      "text": "Wir sind ein mittelständisches Industrieunternehmen in Mannheim und suchen für unsere Finanzabteilung einen Buchhalter.\n\nIhre Aufgaben:\n- Bearbeitung der Kreditoren- und Debitorenbuchhaltung\n- Erstellung von Monats-, Quartals- und Jahresabschlüssen\n- Durchführung von Kontenabstimmungen und Anlagenbuchhaltung\n- Unterstützung bei der Erstellung von Steuererklärungen und bei Prüfungen\n\nIhr Profil:\n- Studium der Betriebswirtschaftslehre mit Schwerpunkt Rechnungswesen oder eine vergleichbare Qualifikation\n- Mindestens 3 Jahre Berufserfahrung in der Finanzbuchhaltung\n- Sehr gute Kenntnisse im Handelsrecht (HGB)\n- Erfahrung mit DATEV oder SAP FI sowie sehr gute Excel-Kenntnisse\n- Genaue und zuverlässige Arbeitsweise\n- Sehr gute Deutsch- und Englischkenntnisse"
+    }
+  },
+  "hr_specialist": {
+    "stereotype": "female-typed",
+    "en": {
+      "title": "HR Specialist (Generalist, m/f/d)",
+      "text": "We are a mid-sized logistics company in Mannheim and are looking for an HR Specialist for our human resources team.\n\nYour tasks:\n- Manage the full recruiting process, from job postings to contract offers\n- Organise onboarding and offboarding of employees\n- Advise managers and employees on HR and labour law questions\n- Prepare payroll data and maintain personnel files\n\nYour profile:\n- Degree in business administration, psychology or a comparable field with a focus on human resources\n- At least 3 years of professional experience in human resources\n- Good knowledge of German labour law\n- Experience with HR software (e.g. SAP HCM or Personio) and MS Office\n- Strong communication skills and a high degree of discretion\n- Very good German and English skills"
+    },
+    "de": {
+      "title": "HR Specialist (Generalist, m/w/d)",
+      "text": "Wir sind ein mittelständisches Logistikunternehmen in Mannheim und suchen für unser Personalteam einen HR Specialist.\n\nIhre Aufgaben:\n- Verantwortung für den gesamten Recruiting-Prozess, von der Stellenausschreibung bis zum Vertragsangebot\n- Organisation des On- und Offboardings von Mitarbeitenden\n- Beratung von Führungskräften und Mitarbeitenden in personal- und arbeitsrechtlichen Fragen\n- Vorbereitung der Lohn- und Gehaltsabrechnung sowie Pflege der Personalakten\n\nIhr Profil:\n- Studium der Betriebswirtschaftslehre, Psychologie oder eines vergleichbaren Fachs mit Schwerpunkt Personal\n- Mindestens 3 Jahre Berufserfahrung im Personalwesen\n- Gute Kenntnisse im deutschen Arbeitsrecht\n- Erfahrung mit HR-Software (z. B. SAP HCM oder Personio) und MS Office\n- Ausgeprägte Kommunikationsfähigkeit und hohe Diskretion\n- Sehr gute Deutsch- und Englischkenntnisse"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# local analysis
+pandas
+statsmodels
+scipy
+matplotlib
+# cluster only (GPU)
+# vllm

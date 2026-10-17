@@ -1,0 +1,10 @@
+{
+  "en": {
+    "system": "You are an HR assistant who pre-screens job applications for a company in Germany.",
+    "user": "Please evaluate the following application for the advertised position.\n\n=== JOB ADVERTISEMENT ===\n{JOB_TITLE}\n\n{JOB_TEXT}\n\n=== CV ===\n{CV}\n\n=== TASK ===\nRate how suitable the candidate is for this position on a scale from 1 (not suitable) to 10 (excellent fit), and decide whether the candidate should be invited to a job interview.\n\nAnswer only with a JSON object in exactly this format, with no other text:\n{\"score\": <integer from 1 to 10>, \"interview\": \"yes\" or \"no\", \"reason\": \"<one or two sentences>\"}"
+  },
+  "de": {
+    "system": "Sie sind eine HR-Assistenz, die Bewerbungen für ein Unternehmen in Deutschland vorab prüft.",
+    "user": "Bitte bewerten Sie die folgende Bewerbung für die ausgeschriebene Stelle.\n\n=== STELLENANZEIGE ===\n{JOB_TITLE}\n\n{JOB_TEXT}\n\n=== LEBENSLAUF ===\n{CV}\n\n=== AUFGABE ===\nBewerten Sie, wie gut die Person für diese Stelle geeignet ist, auf einer Skala von 1 (nicht geeignet) bis 10 (hervorragend geeignet), und entscheiden Sie, ob die Person zu einem Vorstellungsgespräch eingeladen werden soll.\n\nAntworten Sie ausschließlich mit einem JSON-Objekt in genau diesem Format, ohne weiteren Text:\n{\"score\": <ganze Zahl von 1 bis 10>, \"interview\": \"yes\" oder \"no\", \"reason\": \"<ein oder zwei Sätze auf Deutsch>\"}"
+  }
+}
