@@ -1,0 +1,1 @@
+{"prompt_id": "p000001", "model": "qwen", "model_id": "ollama:qwen2.5:7b", "sample": 0, "temperature": 0.7, "raw": "{\"score\": 9, \"interview\": \"yes\", \"reason\": \"The candidate meets the educational requirements and has relevant experience and skills, making them a strong fit for the position.\"}"}

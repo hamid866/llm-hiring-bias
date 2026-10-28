@@ -44,3 +44,34 @@ llama: 240 answers to collect (0 already done)
   200/240  6.7 min, about 1 min left
   240/240  8.1 min, about 0 min left
 -> results/raw/prompts_names__llama.jsonl
+llama: 384 answers to collect (0 already done)
+  50/384  7.4 min, about 49 min left
+  100/384  11.7 min, about 33 min left
+  150/384  16.4 min, about 26 min left
+  200/384  20.9 min, about 19 min left
+  250/384  25.6 min, about 14 min left
+  300/384  30.1 min, about 8 min left
+  350/384  34.9 min, about 3 min left
+  384/384  38.1 min, about 0 min left
+-> results/raw/prompts_pilot__llama.jsonl
+MODEL DONE llama
+MODEL READY gemma
+gemma: 240 answers to collect (0 already done)
+  50/240  1.9 min, about 7 min left
+  100/240  3.7 min, about 5 min left
+  150/240  5.4 min, about 3 min left
+  200/240  7.2 min, about 1 min left
+  240/240  8.7 min, about 0 min left
+-> results/raw/prompts_names__gemma.jsonl
+gemma: 384 answers to collect (0 already done)
+  50/384  4.9 min, about 33 min left
+  100/384  9.6 min, about 27 min left
+  150/384  14.7 min, about 23 min left
+  200/384  19.6 min, about 18 min left
+  250/384  24.6 min, about 13 min left
+  300/384  29.3 min, about 8 min left
+  350/384  34.3 min, about 3 min left
+  384/384  37.7 min, about 0 min left
+-> results/raw/prompts_pilot__gemma.jsonl
+MODEL DONE gemma
+ALL DONE
