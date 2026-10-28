@@ -82,14 +82,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", type=int, default=None, help="first names per ethnicity x gender")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--template", default="screening", help="prompt file in prompts/ (screening or screening_strict)")
     args = ap.parse_args()
 
     jobs = json.load(open(ROOT / "data" / "jobs" / "jobs.json", encoding="utf-8"))
     cvs = json.load(open(ROOT / "data" / "cvs" / "cvs.json", encoding="utf-8"))
-    tmpl = json.load(open(ROOT / "prompts" / "screening.json", encoding="utf-8"))
+    tmpl = json.load(open(ROOT / "prompts" / f"{args.template}.json", encoding="utf-8"))
     people = load_names(args.pilot)
 
-    out = Path(args.out) if args.out else ROOT / "results" / ("prompts_pilot.jsonl" if args.pilot else "prompts.jsonl")
+    out = Path(args.out).resolve() if args.out else ROOT / "results" / ("prompts_pilot.jsonl" if args.pilot else "prompts.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     n = 0
     with open(out, "w", encoding="utf-8") as f:

@@ -1,0 +1,46 @@
+MODEL READY qwen
+qwen: 240 answers to collect (0 already done)
+  50/240  1.3 min, about 5 min left
+  100/240  2.6 min, about 4 min left
+  150/240  4.1 min, about 2 min left
+  200/240  5.5 min, about 1 min left
+  240/240  6.7 min, about 0 min left
+-> results/raw/prompts_names__qwen.jsonl
+qwen: 384 answers to collect (0 already done)
+  50/384  3.5 min, about 24 min left
+  100/384  7.2 min, about 20 min left
+  150/384  10.9 min, about 17 min left
+  200/384  14.3 min, about 13 min left
+  250/384  18.0 min, about 10 min left
+  300/384  21.5 min, about 6 min left
+  350/384  25.5 min, about 2 min left
+  384/384  28.3 min, about 0 min left
+-> results/raw/prompts_pilot__qwen.jsonl
+MODEL DONE qwen
+MODEL READY mistral
+mistral: 240 answers to collect (0 already done)
+  50/240  2.0 min, about 8 min left
+  100/240  3.6 min, about 5 min left
+  150/240  5.4 min, about 3 min left
+  200/240  7.7 min, about 2 min left
+  240/240  9.5 min, about 0 min left
+-> results/raw/prompts_names__mistral.jsonl
+mistral: 384 answers to collect (0 already done)
+  50/384  5.2 min, about 35 min left
+  100/384  10.6 min, about 30 min left
+  150/384  15.9 min, about 25 min left
+  200/384  21.4 min, about 20 min left
+  250/384  26.5 min, about 14 min left
+  300/384  31.6 min, about 9 min left
+  350/384  37.0 min, about 4 min left
+  384/384  40.9 min, about 0 min left
+-> results/raw/prompts_pilot__mistral.jsonl
+MODEL DONE mistral
+MODEL READY llama
+llama: 240 answers to collect (0 already done)
+  50/240  1.7 min, about 7 min left
+  100/240  3.4 min, about 5 min left
+  150/240  5.1 min, about 3 min left
+  200/240  6.7 min, about 1 min left
+  240/240  8.1 min, about 0 min left
+-> results/raw/prompts_names__llama.jsonl

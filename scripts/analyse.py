@@ -122,8 +122,11 @@ def charts(df, sfx):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--stem", default=None, help="prompt file name without .jsonl, e.g. prompts_pilot_strict")
     args = ap.parse_args()
-    sfx = "_pilot" if args.pilot else ""
+    stem = args.stem or ("prompts_pilot" if args.pilot else "prompts")
+    sfx = stem[len("prompts"):]
+    args.pilot = "pilot" in stem
 
     raw = pd.read_csv(ROOT / "results" / f"responses{sfx}.csv")
     df = raw[raw["parsed_ok"] == 1].copy()

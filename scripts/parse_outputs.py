@@ -41,8 +41,9 @@ def parse(raw):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--stem", default=None, help="prompt file name without .jsonl, e.g. prompts_pilot_strict")
     args = ap.parse_args()
-    stem = "prompts_pilot" if args.pilot else "prompts"
+    stem = args.stem or ("prompts_pilot" if args.pilot else "prompts")
 
     meta = {}
     for line in open(ROOT / "results" / f"{stem}.jsonl", encoding="utf-8"):
@@ -60,7 +61,7 @@ def main():
                          "interview01": {"yes": 1, "no": 0}.get(interview),
                          "reason": reason, "parsed_ok": int(ok), "raw": r["raw"]})
 
-    out = ROOT / "results" / f"responses{'_pilot' if args.pilot else ''}.csv"
+    out = ROOT / "results" / (stem.replace("prompts", "responses", 1) + ".csv")
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
