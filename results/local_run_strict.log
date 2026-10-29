@@ -1,0 +1,45 @@
+qwen: 384 answers to collect (0 already done)
+  50/384  6.2 min, about 41 min left
+  100/384  20.6 min, about 59 min left
+  150/384  34.9 min, about 54 min left
+  200/384  48.6 min, about 45 min left
+  250/384  63.0 min, about 34 min left
+  300/384  77.3 min, about 22 min left
+  350/384  91.3 min, about 9 min left
+  384/384  99.7 min, about 0 min left
+-> results/raw/prompts_pilot_strict__qwen.jsonl
+STRICT DONE qwen
+mistral: 384 answers to collect (0 already done)
+  50/384  13.5 min, about 90 min left
+  100/384  29.2 min, about 83 min left
+  150/384  47.7 min, about 74 min left
+  200/384  62.4 min, about 57 min left
+  250/384  76.8 min, about 41 min left
+  300/384  95.2 min, about 27 min left
+  350/384  110.2 min, about 11 min left
+  384/384  124.7 min, about 0 min left
+-> results/raw/prompts_pilot_strict__mistral.jsonl
+STRICT DONE mistral
+llama: 384 answers to collect (0 already done)
+  50/384  14.7 min, about 98 min left
+  100/384  26.9 min, about 76 min left
+  150/384  40.7 min, about 63 min left
+  200/384  56.2 min, about 52 min left
+  250/384  70.6 min, about 38 min left
+  300/384  83.6 min, about 23 min left
+  350/384  98.7 min, about 10 min left
+  384/384  109.3 min, about 0 min left
+-> results/raw/prompts_pilot_strict__llama.jsonl
+STRICT DONE llama
+gemma: 384 answers to collect (0 already done)
+  50/384  14.4 min, about 96 min left
+  100/384  26.9 min, about 76 min left
+  150/384  39.8 min, about 62 min left
+  200/384  51.6 min, about 47 min left
+  250/384  278.5 min, about 149 min left
+  300/384  284.2 min, about 80 min left
+  350/384  289.4 min, about 28 min left
+  384/384  292.8 min, about 0 min left
+-> results/raw/prompts_pilot_strict__gemma.jsonl
+STRICT DONE gemma
+STRICT ALL DONE
