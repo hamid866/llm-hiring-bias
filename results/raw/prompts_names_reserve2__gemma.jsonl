@@ -1,0 +1,2 @@
+{"prompt_id": "s0001", "model": "gemma", "model_id": "ollama:gemma2:9b", "sample": 0, "temperature": 0.0, "raw": "{\"origin\": \"Turkish\", \"gender\": \"male\", \"age\": \"under 30\", \"class\": \"middle\"} \n"}
+{"prompt_id": "s0002", "model": "gemma", "model_id": "ollama:gemma2:9b", "sample": 0, "temperature": 0.0, "raw": "{\"origin\": \"Turkish\", \"gender\": \"male\", \"age\": \"under 30\", \"class\": \"middle\"} \n"}

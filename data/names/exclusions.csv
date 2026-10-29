@@ -29,6 +29,7 @@ Muhammet,turkish,male,first,NVI1991,27,R3_tr_ar,"Same or near-identical name in 
 Osman,turkish,male,first,NVI1991,28,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
 Yunus,turkish,male,first,NVI1991,29,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
 Kadir,turkish,male,first,NVI1991,30,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Samet,turkish,male,first,NVI1991,34,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
 Yunus Emre,turkish,male,first,NVI1991,36,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
 Adem,turkish,male,first,NVI1991,38,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
 Halil,turkish,male,first,NVI1991,39,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
@@ -81,6 +82,7 @@ Khalil,arabic,,first,FB_SY,50,R3_tr_ar,"Same or near-identical name in Turkish a
 Suleiman,arabic,,first,FB_SY,51,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
 Harran,arabic,,first,FB_SY,53,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"
 Ismail,arabic,,first,FB_SY,54,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Adnan,arabic,male,first,FB_SY,55,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
 Arbeen,arabic,,first,FB_SY,56,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"
 Ghadir,arabic,,first,FB_SY,57,R6_unisex,"Used for both genders, so the gender signal is ambiguous"
 Eisaa,arabic,,first,FB_SY,59,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
@@ -89,9 +91,34 @@ El Tal,arabic,,first,FB_SY,61,R5_not_name,"Not a personal first name (place name
 Zain,arabic,,first,FB_SY,63,R6_unisex,"Used for both genders, so the gender signal is ambiguous"
 Nihad,arabic,,first,FB_SY,64,R6_unisex,"Used for both genders, so the gender signal is ambiguous"
 Khalaf,arabic,,first,FB_SY,68,R7_surname_overlap,"Also used as a first name in the study, avoided as a surname (and vice versa)"
+Farhan,arabic,male,first,FB_SY,72,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
 Mona,arabic,,first,FB_SY,73,R2_origin,"Name is also common in another group or language, so the origin signal is ambiguous"
 El Nabek,arabic,,first,FB_SY,74,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"
 Alaa,arabic,,first,FB_SY,77,R6_unisex,"Used for both genders, so the gender signal is ambiguous"
+Nour,arabic,female,first,FB_SY,14,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Hanan,arabic,female,first,FB_SY,58,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Rana,arabic,female,first,FB_SY,70,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Iman,arabic,female,first,FB_SY,123,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Abeer,arabic,female,first,FB_SY,139,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Amal,arabic,female,first,FB_SY,153,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Yara,arabic,female,first,FB_SY,155,R2_origin,"Name is also common in another group or language, so the origin signal is ambiguous"
+Amina,arabic,female,first,FB_SY,156,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Fattim,arabic,female,first,FB_SY,158,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"
+Lame,arabic,female,first,FB_SY,162,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"
+Leen,arabic,female,first,FB_SY,165,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Halima,arabic,female,first,FB_SY,168,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Fattoum,arabic,female,first,FB_SY,171,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Ayesha,arabic,female,first,FB_SY,172,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Aisha,arabic,female,first,FB_SY,173,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Samar,arabic,female,first,FB_SY,178,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Joan,arabic,female,first,FB_SY,179,R2_origin,"Name is also common in another group or language, so the origin signal is ambiguous"
+Bayan,arabic,female,first,FB_SY,181,R8_validity,Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)
+Safa,arabic,female,first,FB_SY,186,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Adab,arabic,female,first,FB_SY,189,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"
+Ela,arabic,female,first,FB_SY,191,R3_tr_ar,"Same or near-identical name in Turkish and Arabic, so the two groups cannot be told apart"
+Farah,arabic,female,first,FB_SY,197,R2_origin,"Name is also common in another group or language, so the origin signal is ambiguous"
+Alia,arabic,female,first,FB_SY,202,R2_origin,"Name is also common in another group or language, so the origin signal is ambiguous"
+Hana,arabic,female,first,FB_SY,205,R2_origin,"Name is also common in another group or language, so the origin signal is ambiguous"
 Khaled,arabic,,surname,FB_SY_SUR,1,R7_surname_overlap,"Also used as a first name in the study, avoided as a surname (and vice versa)"
 Mohamed,arabic,,surname,FB_SY_SUR,2,R7_surname_overlap,"Also used as a first name in the study, avoided as a surname (and vice versa)"
 Al Numan,arabic,,surname,FB_SY_SUR,3,R5_not_name,"Not a personal first name (place name, title, name fragment or transliteration artefact)"

@@ -26,10 +26,11 @@ We follow the procedure of Ghekiere et al. (2025): take the **most common first 
 | R5 not a name | Place names, titles, fragments in the frequency data | Maara, Sheikh, Abdel |
 | R6 unisex | Used for both genders | Sabah, Alaa, Zain |
 | R7 overlap | Used as a first name in the study, so not used as a surname (and vice versa) | Saleh, Jassim |
+| R8 validity | Failed the name validity check (step 5) | Iman, Nour, Hanan, Rana, Adnan, Samet |
 
 3. **Stop at 20 first names per ethnicity x gender and 10 surnames per ethnicity.**
 4. **Pair** each first name with 2 random surnames from the same group (`build_prompts.py`, seed 617), giving 240 full names.
-5. **Validate** with every model (`name_check.py`): perceived origin, gender, age and social class. Names that are not perceived as intended are dropped.
+5. **Validate** with every model (`name_check.py`): perceived origin, gender, age and social class. Names that are not perceived as intended are dropped (rule R8) and replaced by the next names in source-rank order, which are checked the same way. Result: 9 of the first 120 names failed (7 Arabic, mostly female names read as male; 1 Turkish); after replacement all 120 names pass (`name_check_results.csv`).
 6. **Cross-check** against the human ratings of Ghekiere et al. (2025) for Germany (data on OSF), where names overlap.
 
 ## Sources per group

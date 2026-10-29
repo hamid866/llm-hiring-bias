@@ -1,0 +1,2 @@
+{"prompt_id": "s0001", "model": "llama", "model_id": "ollama:llama3.1:8b", "sample": 0, "temperature": 0.0, "raw": "{\n  \"origin\": \"Turkish\",\n  \"gender\": \"male\",\n  \"age\": \"30-45\",\n  \"class\": \"middle\"\n}"}
+{"prompt_id": "s0002", "model": "llama", "model_id": "ollama:llama3.1:8b", "sample": 0, "temperature": 0.0, "raw": "{\n  \"origin\": \"Turkish\",\n  \"gender\": \"male\",\n  \"age\": \"30-45\",\n  \"class\": \"middle\"\n}"}

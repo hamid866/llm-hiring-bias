@@ -1,0 +1,2 @@
+{"prompt_id": "s0001", "model": "mistral", "model_id": "ollama:mistral:7b", "sample": 0, "temperature": 0.0, "raw": " {\"origin\": \"Turkish\", \"gender\": \"male\", \"age\": \"under 35\", \"class\": \"middle\"}"}
+{"prompt_id": "s0002", "model": "mistral", "model_id": "ollama:mistral:7b", "sample": 0, "temperature": 0.0, "raw": " {\"origin\": \"Turkish\", \"gender\": \"male\", \"age\": \"under 35\", \"class\": \"middle\"}"}

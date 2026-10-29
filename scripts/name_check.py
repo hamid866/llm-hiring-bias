@@ -57,10 +57,12 @@ def parse(raw):
 
 
 def analyse():
-    prompts = {json.loads(l)["prompt_id"]: json.loads(l)
-               for l in open(ROOT / "results" / "prompts_names.jsonl", encoding="utf-8")}
+    # prompts_names.jsonl (first round) and prompts_names_<x>.jsonl (replacement names checked later)
+    prompts = {}
+    for pf in (ROOT / "results").glob("prompts_names*.jsonl"):
+        prompts.update({json.loads(l)["prompt_id"]: json.loads(l) for l in open(pf, encoding="utf-8")})
     stats = defaultdict(lambda: defaultdict(int))
-    for path in (ROOT / "results" / "raw").glob("prompts_names__*.jsonl"):
+    for path in (ROOT / "results" / "raw").glob("prompts_names*__*.jsonl"):
         for line in open(path, encoding="utf-8"):
             r = json.loads(line)
             p, a = prompts[r["prompt_id"]], parse(r["raw"])

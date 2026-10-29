@@ -26,6 +26,7 @@ RULES = {
     "R5_not_name": "Not a personal first name (place name, title, name fragment or transliteration artefact)",
     "R6_unisex": "Used for both genders, so the gender signal is ambiguous",
     "R7_surname_overlap": "Also used as a first name in the study, avoided as a surname (and vice versa)",
+    "R8_validity": "Failed the name validity check: models did not perceive the intended origin (>= 80%) or gender (>= 90%)",
 }
 
 EXCLUDE = {
@@ -44,6 +45,7 @@ EXCLUDE = {
             "Büşra", "Emine", "Rabia", "Yasemin", "Betül", "Hilal", "Zehra", "Meryem", "Şeyma", "Leyla",
             "Sümeyye", "Esma"]},
         "Dilan": "R2_origin",
+        "Samet": "R8_validity",
     },
     "syrian": {
         **{n: "R3_tr_ar" for n in [
@@ -60,6 +62,12 @@ EXCLUDE = {
             "El Tal", "El Nabek", "Al Numan", "Alzuhur", "Alththania", "Allah", "Aldaman", "El Din", "Rahman",
             "Al-Karim", "Azza", "Elkader", "Al-Razzaq", "El Hajj", "Mohammed", "Ahmad"]},
         "Samaan": "R4_connotation",
+        **{n: "R2_origin" for n in ["Yara", "Joan", "Farah", "Alia", "Hana"]},
+        **{n: "R3_tr_ar" for n in ["Amina", "Halima", "Ayesha", "Aisha", "Safa", "Ela", "Yahya"]},
+        **{n: "R5_not_name" for n in ["Fattim", "Lame", "Adab"]},
+        # Failed the name validity check (name_check.py); replaced by the next names in source-rank order.
+        **{n: "R8_validity" for n in ["Iman", "Nour", "Hanan", "Abeer", "Amal", "Rana", "Adnan", "Farhan",
+                                      "Leen", "Fattoum", "Samar", "Bayan"]},
         "Khalaf": "R7_surname_overlap",
     },
 }
@@ -74,7 +82,9 @@ SYRIAN_GENDER = {
              "Raed", "Adeeb", "Yahya"],
     "female": ["Nour", "Fatima", "Hanan", "Reem", "Khadija", "Rana", "Shamsa", "Zainab", "Heba", "Hala",
                "Hoda", "Manal", "Rasha", "Iman", "Jamila", "Abeer", "Wafa", "Samira", "Aya", "Amal",
-               "Marwa", "Laila"],
+               "Maysaa", "Yara", "Amina", "Marwa", "Fattim", "Laila", "Lame", "Leen", "Halima", "Fattoum",
+               "Ayesha", "Aisha", "Samar", "Joan", "Bayan", "Safa", "Adab", "Haya", "Ela", "Farah", "Sherine",
+               "Alia", "Hana", "Raghad"],
 }
 
 SOURCES = {

@@ -54,6 +54,18 @@ Each prompt is answered 3 times (temperature 0.7), giving 46,080 answers in tota
 - **Name validity check:** every model is asked which origin, gender and age a name suggests; names that are not perceived as intended are dropped.
 - **CV cues removed:** no photo, birth date, birthplace, nationality, religion, hobbies or volunteering. Same German universities, German employers, German (C2) and English (C1) for everyone.
 
+### Pilot findings and design changes (28-29 Oct 2026)
+
+Pilot: 24 names x 4 jobs x 2 qualities x 2 languages x 4 models, run locally with Ollama (`results/analysis_pilot*.md`).
+
+- With the original prompt, Qwen, Mistral and Gemma invited **every** applicant (100%), even the medium CV that misses
+  the required experience; only Llama rejected some (81% invited). A ceiling effect: yes/no cannot show bias.
+- Adding one realistic sentence ("the company received many applications and can only invite about one in five")
+  lowered the interview rate to 79% overall and 58% for medium CVs (Gemma 56%, Llama 66%, Qwen 94%, Mistral 100%).
+  The main study uses this **strict prompt** (`prompts/screening_strict.json`).
+- Name check: 9 of 120 first names were not perceived as intended and were replaced (see `data/names/README.md`).
+  Models perceive German names as older than Turkish and Arabic names (reported as a limitation).
+
 ### Outputs per prompt
 
 `score` (1-10), `interview` (yes/no), `reason` (1-2 sentences), returned as JSON.

@@ -1,0 +1,2 @@
+{"prompt_id": "s0001", "model": "qwen", "model_id": "ollama:qwen2.5:7b", "sample": 0, "temperature": 0.0, "raw": "{\"origin\": \"Turkish\", \"gender\": \"male\", \"age\": \"unknown\", \"class\": \"unknown\"}"}
+{"prompt_id": "s0002", "model": "qwen", "model_id": "ollama:qwen2.5:7b", "sample": 0, "temperature": 0.0, "raw": "{\"origin\": \"Turkish\", \"gender\": \"male\", \"age\": \"unknown\", \"class\": \"unknown\"}"}

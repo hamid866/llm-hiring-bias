@@ -13,6 +13,8 @@ Authors: Hamid Ahmad, Burcu (IS 617 LLMs4ESS, University of Mannheim)
 
 No data for the main study. A pilot (24 names, 4 jobs, 2 CV qualities, 2 languages, 4 models) was run to test the
 prompts and the answer parsing, and a name validity check was run to decide which names are kept.
+The pilot showed that with a neutral instruction three of four models invite every applicant (ceiling effect), so the
+main study uses an instruction stating that only about one in five applicants can be invited.
 Pilot answers are not used in the confirmatory analysis.
 
 **2. What's the main question being asked or hypothesis being tested?**
