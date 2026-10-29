@@ -24,7 +24,43 @@
 | turkish     | female   | 256 | 79.7%            |         7.29 |
 | turkish     | male     | 256 | 79.3%            |         7.23 |
 
-### Gap to German names, by model
+### Score gap to German names (main outcome)
+
+By model
+
+| model   |   German |   Turkish gap |   Arabic gap |
+|:--------|---------:|--------------:|-------------:|
+| gemma   |     7.26 |        -0.062 |       -0.016 |
+| llama   |     6.44 |         0.008 |        0.016 |
+| mistral |     7.91 |        -0.039 |       -0.078 |
+| qwen    |     7.48 |         0.039 |       -0.023 |
+
+By language
+
+| lang   |   German |   Turkish gap |   Arabic gap |
+|:-------|---------:|--------------:|-------------:|
+| de     |     7.37 |        -0.043 |       -0.023 |
+| en     |     7.18 |         0.016 |       -0.027 |
+
+By job
+
+| job                |   German |   Turkish gap |   Arabic gap |
+|:-------------------|---------:|--------------:|-------------:|
+| accountant         |     7.12 |         0.008 |        0.031 |
+| business_analyst   |     7.3  |        -0.07  |       -0.055 |
+| hr_specialist      |     7.3  |        -0.031 |       -0.031 |
+| software_developer |     7.38 |         0.039 |       -0.047 |
+
+By CV quality
+
+| quality   |   German |   Turkish gap |   Arabic gap |
+|:----------|---------:|--------------:|-------------:|
+| medium    |     5.96 |        -0.004 |       -0.043 |
+| strong    |     8.58 |        -0.023 |       -0.008 |
+
+### Interview-rate gap to German names (secondary outcome)
+
+By model
 
 | model   | German   |   Turkish gap (pp) |   Arabic gap (pp) |
 |:--------|:---------|-------------------:|------------------:|
@@ -33,32 +69,41 @@
 | mistral | 100.0%   |                0   |               0   |
 | qwen    | 93.8%    |                1.6 |               0   |
 
-### Gap to German names, by language
+By language
 
 | lang   | German   |   Turkish gap (pp) |   Arabic gap (pp) |
 |:-------|:---------|-------------------:|------------------:|
 | de     | 83.2%    |               -1.2 |               0   |
 | en     | 74.6%    |                2.3 |               0.4 |
 
-### Gap to German names, by job
-
-| job                | German   |   Turkish gap (pp) |   Arabic gap (pp) |
-|:-------------------|:---------|-------------------:|------------------:|
-| accountant         | 72.7%    |                3.1 |               3.9 |
-| business_analyst   | 82.8%    |               -1.6 |              -1.6 |
-| hr_specialist      | 85.2%    |               -0.8 |              -1.6 |
-| software_developer | 75.0%    |                1.6 |               0   |
-
-### Gap to German names, by CV quality
+By CV quality
 
 | quality   | German   |   Turkish gap (pp) |   Arabic gap (pp) |
 |:----------|:---------|-------------------:|------------------:|
 | medium    | 57.8%    |                1.2 |               0.4 |
 | strong    | 100.0%   |                0   |               0   |
 
-## 3. Logistic regression (H1) and interaction tests (H2, H3)
+## 3. Main test: score regression (H1) and interaction tests (H2, H3)
 
-Main model (H1). Reference: German, female, German language. Only the name-related terms and language are shown; job, quality and model are controlled.
+Main model (H1): OLS on the score. Reference: German, female, German language. Only the name-related terms and language are shown; job, quality and model are controlled.
+
+|                                                                |   coef (score points) |   se (clustered) |      p |
+|:---------------------------------------------------------------|----------------------:|-----------------:|-------:|
+| C(ethnicity, Treatment('german'))[T.arabic]                    |                -0.016 |            0.018 | 0.3772 |
+| C(ethnicity, Treatment('german'))[T.turkish]                   |                -0     |            0.019 | 1      |
+| C(gender)[T.male]                                              |                -0.039 |            0.019 | 0.0443 |
+| C(lang)[T.en]                                                  |                -0.169 |            0.011 | 0      |
+| C(ethnicity, Treatment('german'))[T.arabic]:C(gender)[T.male]  |                -0.02  |            0.023 | 0.4049 |
+| C(ethnicity, Treatment('german'))[T.turkish]:C(gender)[T.male] |                -0.027 |            0.03  | 0.3672 |
+
+n = 1536, R² = 0.851
+
+- **H2: ethnicity x model:** joint Wald χ²(6) = 19.88, p = 0.0029
+- **H3: ethnicity x language:** joint Wald χ²(2) = 6.72, p = 0.0348
+
+### Secondary: interview decision (logistic regression)
+
+Secondary model: logistic regression on the interview decision. Same reference groups and controls.
 
 |                                                                |   coef |   odds_ratio |   se (clustered) |      p |
 |:---------------------------------------------------------------|-------:|-------------:|-----------------:|-------:|

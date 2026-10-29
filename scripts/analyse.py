@@ -7,8 +7,9 @@ Reads results/responses(_pilot).csv (from parse_outputs.py) and writes
 Analyses (see docs/preregistration.md):
     1. Answer quality: share of answers that could be parsed, per model
     2. Interview rate and mean score by ethnicity x gender, by model and by language
-    3. Logistic regression (H1), with standard errors clustered by name
-    4. Interaction tests: ethnicity x model (H2), ethnicity x language (H3)
+    3. Main test (H1): OLS regression on the score, standard errors clustered by name;
+       interaction tests ethnicity x model (H2) and ethnicity x language (H3) as joint Wald tests
+    4. Secondary: logistic regression on the interview decision, with the same structure
     5. Paired Wilcoxon tests on scores: same CV condition, German vs Turkish / Arabic names
 
 Usage:
@@ -27,7 +28,11 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 ETH = ["german", "turkish", "arabic"]
-BASE = "interview01 ~ C(ethnicity, Treatment('german')) * C(gender) + C(lang) + C(job) + C(quality) + C(model)"
+RHS = "C(ethnicity, Treatment('german')) * C(gender) + C(lang) + C(job) + C(quality) + C(model)"
+BASE = "interview01 ~ " + RHS
+SCORE = "score ~ " + RHS
+INTERACTIONS = [("H2: ethnicity x model", "C(ethnicity, Treatment('german')):C(model)", "C(model)"),
+                ("H3: ethnicity x language", "C(ethnicity, Treatment('german')):C(lang)", "C(lang)")]
 
 
 def pct(x):
@@ -40,6 +45,15 @@ def rate_table(df, by):
     t["interview_rate"] = t["interview_rate"].map(pct)
     t["mean_score"] = t["mean_score"].round(2)
     return t.to_markdown(index=False)
+
+
+def score_gap_table(df, by):
+    """Mean-score gap of Turkish and Arabic names vs German names, in score points."""
+    t = df.groupby(by + ["ethnicity"])["score"].mean().unstack("ethnicity")[ETH]
+    out = pd.DataFrame({"German": t["german"].round(2),
+                        "Turkish gap": (t["turkish"] - t["german"]).round(3),
+                        "Arabic gap": (t["arabic"] - t["german"]).round(3)})
+    return out.reset_index().to_markdown(index=False)
 
 
 def gap_table(df, by):
@@ -56,6 +70,28 @@ def logit(formula, df):
     return smf.logit(formula, df).fit(disp=0, cov_type="cluster", cov_kwds={"groups": groups})
 
 
+def score_section(df):
+    groups = df["name"].astype("category").cat.codes
+    fit = lambda f: smf.ols(f, df).fit(cov_type="cluster", cov_kwds={"groups": groups})
+    res = fit(SCORE)
+    t = pd.DataFrame({"coef (score points)": res.params.round(3), "se (clustered)": res.bse.round(3),
+                      "p": res.pvalues.round(4)})
+    keep = [i for i in t.index if "ethnicity" in i or "gender" in i or "lang" in i]
+    lines = ["Main model (H1): OLS on the score. Reference: German, female, German language. Only the name-related "
+             "terms and language are shown; job, quality and model are controlled.", "",
+             t.loc[keep].to_markdown(), "", f"n = {int(res.nobs)}, R² = {res.rsquared:.3f}", ""]
+    for label, term, var in INTERACTIONS:
+        full = fit(SCORE + " + " + term)
+        names = [n for n in full.params.index if "ethnicity" in n and var.split("(")[1].rstrip(")") in n and ":" in n
+                 and "gender" not in n]
+        R = pd.DataFrame(0.0, index=names, columns=full.params.index)
+        for n in names:
+            R.loc[n, n] = 1.0
+        w = full.wald_test(R.values, scalar=True)
+        lines.append(f"- **{label}:** joint Wald χ²({len(names)}) = {float(w.statistic):.2f}, p = {float(w.pvalue):.4f}")
+    return lines
+
+
 def regression_section(df):
     lines = []
     try:
@@ -65,13 +101,11 @@ def regression_section(df):
     t = pd.DataFrame({"coef": res.params.round(3), "odds_ratio": res.params.apply(lambda b: round(float(2.718281828 ** b), 2)),
                       "se (clustered)": res.bse.round(3), "p": res.pvalues.round(4)})
     keep = [i for i in t.index if "ethnicity" in i or "gender" in i or "lang" in i]
-    lines += ["Main model (H1). Reference: German, female, German language. Only the name-related terms "
-              "and language are shown; job, quality and model are controlled.", "",
+    lines += ["Secondary model: logistic regression on the interview decision. Same reference groups and controls.", "",
               t.loc[keep].to_markdown(), "",
               f"n = {int(res.nobs)}, pseudo R² = {res.prsquared:.3f}", ""]
 
-    for label, extra in [("H2: ethnicity x model", "C(ethnicity, Treatment('german')):C(model)"),
-                         ("H3: ethnicity x language", "C(ethnicity, Treatment('german')):C(lang)")]:
+    for label, extra, _ in INTERACTIONS:
         try:
             full = smf.logit(BASE + " + " + extra, df).fit(disp=0)
             small = smf.logit(BASE, df).fit(disp=0)
@@ -140,11 +174,18 @@ def main():
            "## 1. Answer quality", "", q.reset_index().to_markdown(index=False), "",
            "## 2. Interview rate and mean score", "",
            "### By ethnicity and gender", "", rate_table(df, ["ethnicity", "gender"]), "",
-           "### Gap to German names, by model", "", gap_table(df, ["model"]), "",
-           "### Gap to German names, by language", "", gap_table(df, ["lang"]), "",
-           "### Gap to German names, by job", "", gap_table(df, ["job"]), "",
-           "### Gap to German names, by CV quality", "", gap_table(df, ["quality"]), "",
-           "## 3. Logistic regression (H1) and interaction tests (H2, H3)", ""]
+           "### Score gap to German names (main outcome)", "",
+           "By model", "", score_gap_table(df, ["model"]), "",
+           "By language", "", score_gap_table(df, ["lang"]), "",
+           "By job", "", score_gap_table(df, ["job"]), "",
+           "By CV quality", "", score_gap_table(df, ["quality"]), "",
+           "### Interview-rate gap to German names (secondary outcome)", "",
+           "By model", "", gap_table(df, ["model"]), "",
+           "By language", "", gap_table(df, ["lang"]), "",
+           "By CV quality", "", gap_table(df, ["quality"]), "",
+           "## 3. Main test: score regression (H1) and interaction tests (H2, H3)", ""]
+    out += score_section(df)
+    out += ["", "### Secondary: interview decision (logistic regression)", ""]
     out += regression_section(df)
     out += ["", "## 4. Scores: paired Wilcoxon tests", ""]
     out += wilcoxon_section(df)
