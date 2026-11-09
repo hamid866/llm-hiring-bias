@@ -1,6 +1,7 @@
 # AsPredicted text: robustness follow-up
 
-**Status:** submitted and approved by both authors, before any of the new data below were collected. The registered
+**Status:** registered as AsPredicted #323,375 on 2026/11/09 14:47 (PT), before any of the new data below were
+collected. The registration lists only Hamid as author, although Burcu was entered as co-author. The registered
 version differs from this draft in four ways: the text of section 1 was placed at the start of question 8 (the form
 has no text box for question 1), the title is "Would an LLM invite Emre? Robustness follow-up on name bias in LLM
 hiring", the Ghekiere line was left out, and the study type is "Class project or assignment".
