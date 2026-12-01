@@ -6,6 +6,15 @@ version differs from this draft in four ways: the text of section 1 was placed a
 has no text box for question 1), the title is "Would an LLM invite Emre? Robustness follow-up on name bias in LLM
 hiring", the Ghekiere line was left out, and the study type is "Class project or assignment".
 
+**Deviation from the registered plan:** the authors decided to start Option B (laptop, 4-bit models, 2 further answers per prompt, seeds 618 and 619) on 17 November 2026, before the planned decision date of 20 November 2026. The first-run answers (sample 0) were backed up unchanged in `results/raw_main_run1/`. This deviation is reported in the final report.
+
+**Second deviation (hardware):** the laptop run was too slow, so on 1 December 2026 the remaining new answers (the last
+1,073 for Mistral and all 7,680 each for Llama and Gemma) were generated on the University of Mannheim SDS cluster
+(NVIDIA H100) instead of the laptop. Everything else stayed the same: the same Ollama 4-bit models (identical model
+IDs `845dbda0ea48`, `6577803aa9a0`, `46e0c10c039e`, `ff02c3702f32`), prompts, temperature 0.7, seeds and settings. All
+of Qwen's new answers and 6,607 of Mistral's came from the laptop. Different hardware can change individual answers
+slightly even with the same seed. Results: `results/analysis_robustness.md` (script `scripts/analyse_robustness.py`).
+
 **Title:** Robustness follow-up: name-based bias in LLM hiring recommendations in Germany
 
 **Authors:** Hamid and Burcu (IS 617 LLMs4ESS, University of Mannheim)
@@ -93,6 +102,7 @@ No further answers are collected after this, whatever the results.
 - Exploratory: the written reasons in the main run are coded by a helper LLM into competence, professionalism, fit,
   language skills or other. We hand-code 200 randomly chosen answers. The helper's prompt may be tuned on the first
   50 of these only, and Cohen's kappa is computed on the other 150. The coding is used only if kappa is at least .60.
+  *Later note (December 2026): not carried out because of time constraints; reported in the final report.*
 - Descriptive: gender results by job stereotype (male-typed, neutral, female-typed).
 - Exploratory: where our first names also appear in the validated names of Ghekiere et al. (2025), we compare the
   results of the two checks.

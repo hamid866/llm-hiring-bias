@@ -88,6 +88,7 @@ bwUniCluster is granted in time, the study is repeated with the full-precision m
 - All models are open weights and run locally; prompts, code, seeds and raw answers are in the project repository.
 - Exploratory: the written justifications are coded by a helper LLM (competence, professionalism, fit, language
   skills, other), validated against 200 hand-coded answers (Cohen's kappa).
+  *Later note (December 2026): not carried out because of time constraints.*
 - Job stereotype (male-typed, neutral, female-typed) is used descriptively for the gender results.
 
 **9. Type of study:** Experiment (audit / correspondence study with LLMs as evaluators).

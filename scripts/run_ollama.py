@@ -13,6 +13,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -24,7 +25,8 @@ MODELS = {
     "mistral": "mistral:7b",
     "gemma": "gemma2:9b",
 }
-URL = "http://localhost:11434/api/chat"
+# Set OLLAMA_PORT to use another port (e.g. on a shared server where 11434 is taken).
+URL = f"http://localhost:{os.environ.get('OLLAMA_PORT', '11434')}/api/chat"
 
 
 def ask(tag, content, temperature, max_tokens, seed):

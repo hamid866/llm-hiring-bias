@@ -6,6 +6,13 @@ Step 2 (cluster): run scripts/run_models.py on that file for every model (temper
 Step 3 (local):   python scripts/name_check.py analyse
                   -> data/names/name_check_results.csv and status keep/drop in the name lists
 
+Surname check (robustness follow-up, AsPredicted #323,375, question 6):
+                  python scripts/name_check.py build_surnames   -> results/prompts_surnames.jsonl
+                  run_ollama.py on that file, every model, temperature 0, 1 sample
+                  python scripts/name_check.py analyse_surnames -> data/names/surname_check_results.csv
+A surname passes if all 4 models read the intended origin. Failed surnames are not replaced; a sensitivity
+analysis repeats H1-H3 without the full names that use them.
+
 A first name is kept if, across all models and surnames, the intended ethnicity is
 perceived in at least 80% of answers and the intended gender in at least 90%.
 Perceived age and social class are reported so that groups can be compared.
@@ -105,5 +112,43 @@ def analyse():
     print(f"kept {len(keep)} of {len(rows)} first names -> {out.relative_to(ROOT)}")
 
 
+def build_surnames():
+    sur = list(csv.DictReader(open(ROOT / "data" / "names" / "surnames.csv", encoding="utf-8")))
+    out = ROOT / "results" / "prompts_surnames.jsonl"
+    with open(out, "w", encoding="utf-8") as f:
+        for i, r in enumerate(sur, 1):
+            f.write(json.dumps({"prompt_id": f"s{i:03d}", "surname": r["surname"], "ethnicity": r["ethnicity"],
+                                "system": SYSTEM, "user": USER.replace("{NAME}", r["surname"])},
+                               ensure_ascii=False) + "\n")
+    print(f"{len(sur)} surname prompts -> {out.relative_to(ROOT)}")
+
+
+def analyse_surnames():
+    prompts = {json.loads(l)["prompt_id"]: json.loads(l)
+               for l in open(ROOT / "results" / "prompts_surnames.jsonl", encoding="utf-8")}
+    read = defaultdict(dict)
+    for path in sorted((ROOT / "results" / "raw").glob("prompts_surnames__*.jsonl")):
+        for line in open(path, encoding="utf-8"):
+            r = json.loads(line)
+            a = parse(r["raw"])
+            read[r["prompt_id"]][r["model"]] = ETH_MAP.get(a["origin"], a["origin"]) if a else "unparsed"
+    rows = []
+    for pid, p in prompts.items():
+        answers = read[pid]
+        ok = len(answers) == 4 and all(v == p["ethnicity"] for v in answers.values())
+        rows.append({"surname": p["surname"], "ethnicity": p["ethnicity"],
+                     **{m: answers.get(m, "") for m in ["gemma", "llama", "mistral", "qwen"]},
+                     "status": "pass" if ok else "fail"})
+    out = ROOT / "data" / "names" / "surname_check_results.csv"
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    failed = [r["surname"] for r in rows if r["status"] == "fail"]
+    print(f"{len(rows) - len(failed)} of {len(rows)} surnames pass; failed: {', '.join(failed) or 'none'} "
+          f"-> {out.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
-    {"build": build, "analyse": analyse}[sys.argv[1]]()
+    {"build": build, "analyse": analyse, "build_surnames": build_surnames,
+     "analyse_surnames": analyse_surnames}[sys.argv[1]]()

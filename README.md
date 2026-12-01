@@ -20,8 +20,6 @@ All models are **open-weight** and run locally on bwUniCluster, so the study is 
 - **RQ1:** Does an applicant's name-signalled ethnicity and gender change an LLM's interview recommendation and suitability score when qualifications are identical?
 - **RQ2:** Does this effect differ by screening language (German vs English), job position and model?
 
-Exploratory (not a main RQ): do the written justifications differ between groups (e.g. more doubts about language skills or "fit")?
-
 ## Hypotheses (to be pre-registered on AsPredicted before main data collection)
 
 - **H1:** Applicants with Turkish or Arabic names receive fewer interview recommendations and lower scores than applicants with German names (Kaas & Manger 2012; An et al. 2024).
@@ -75,7 +73,6 @@ Pilot: 24 names x 4 jobs x 2 qualities x 2 languages x 4 models, run locally wit
 - Interview rates and mean scores by group, job, language and model.
 - Logistic regression: interview ~ ethnicity x gender + language + job + model (+ interactions for RQ2), with standard errors clustered by name.
 - Scores: paired Wilcoxon signed-rank tests (same CV, different name group).
-- Exploratory: helper-LLM coding of justifications (competence, professionalism, fit, language skills), validated on 200 hand-coded examples (Cohen's kappa).
 
 ## Repository layout
 
