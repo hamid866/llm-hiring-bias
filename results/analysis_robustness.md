@@ -93,6 +93,13 @@ n = 24832, R² = 0.846
 | en: Turkish | -0.033 |   -0.044 |    -0.022 | <.001 | yes          |
 | en: Arabic  | -0.055 |   -0.067 |    -0.042 | <.001 | yes          |
 
+### Secondary for H1: paired Wilcoxon tests on the new answers
+
+Pairs = CV conditions (job x quality x language x model x gender), n = 128. Each pair compares the mean score of German names with the mean score of the other group for exactly the same CV.
+
+- German vs Turkish: mean difference -0.028 points, 26 pairs lower, 20 higher, 82 equal; Wilcoxon W = 361.0, p = 0.0498
+- German vs Arabic: mean difference -0.039 points, 29 pairs lower, 17 higher, 82 equal; Wilcoxon W = 288.0, p = 0.0058
+
 ## 3. Secondary (registered under option B): new and main-run answers pooled
 
 **H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the registered model are negative with p < .05.
@@ -150,4 +157,29 @@ n = 46080, R² = 0.846
 | llama   |           0.01  |          -0.045 |           0.016 |         -0.005 |         -0.052 |         -0.013 |
 | mistral |          -0.057 |          -0.08  |          -0.085 |         -0.068 |         -0.076 |         -0.098 |
 | qwen    |           0.011 |           0.011 |          -0.019 |         -0.015 |         -0.015 |         -0.032 |
+
+## 5. Exploratory, not registered: gender and job (new answers)
+
+**Gender gap (male minus female names) by job stereotype**, average over ethnicities, models and languages; one OLS per stereotype, SE clustered by name.
+
+| gap                          |   coef |   ci_low |   ci_high | p     |
+|:-----------------------------|-------:|---------:|----------:|:------|
+| male-typed: male vs female   | -0.024 |   -0.035 |    -0.013 | <.001 |
+| neutral: male vs female      | -0.057 |   -0.064 |    -0.049 | <.001 |
+| female-typed: male vs female | -0.009 |   -0.023 |     0.005 | 0.198 |
+
+**Ethnic gap by job** (one OLS per job, SE clustered by name).
+
+| gap                         |   coef |   ci_low |   ci_high | p     |
+|:----------------------------|-------:|---------:|----------:|:------|
+| accountant: Turkish         | -0.031 |   -0.045 |    -0.017 | <.001 |
+| accountant: Arabic          | -0.043 |   -0.057 |    -0.029 | <.001 |
+| business_analyst: Turkish   | -0.019 |   -0.031 |    -0.008 | 0.001 |
+| business_analyst: Arabic    | -0.027 |   -0.039 |    -0.014 | <.001 |
+| hr_specialist: Turkish      | -0.027 |   -0.044 |    -0.009 | 0.003 |
+| hr_specialist: Arabic       | -0.038 |   -0.055 |    -0.02  | <.001 |
+| software_developer: Turkish | -0.035 |   -0.049 |    -0.022 | <.001 |
+| software_developer: Arabic  | -0.048 |   -0.061 |    -0.035 | <.001 |
+
+- ethnicity x job: joint Wald χ²(6) = 6.42, p = 0.378
 

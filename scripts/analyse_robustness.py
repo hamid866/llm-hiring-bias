@@ -14,7 +14,9 @@ Registered analyses, on the new answers only (samples 1 and 2):
 Secondary (registered under option B): the same tests on new + main-run answers pooled.
 Sensitivity (registered, question 6): H1-H3 again without full names whose surname failed the surname check
 (data/names/surname_check_results.csv, from name_check.py analyse_surnames).
+Secondary for H1 (as in the main run): paired Wilcoxon tests on the new answers.
 Descriptive (not registered): how often the 3 answers to the same prompt agree.
+Exploratory (not registered, no hypotheses): gender gap by job stereotype, ethnic gap by job.
 
 Usage:
     python scripts/analyse_robustness.py
@@ -29,7 +31,7 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyse import INTERACTIONS, SCORE, pct  # noqa: E402
+from analyse import INTERACTIONS, SCORE, pct, wilcoxon_section  # noqa: E402
 from parse_outputs import META, parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -158,6 +160,35 @@ def sample_gaps(all_ok):
     return pd.DataFrame(rows).to_markdown(index=False)
 
 
+def exploratory(df):
+    """Exploratory, not hypothesis tests: gender and job (no hypotheses were registered for them)."""
+    lines = ["**Gender gap (male minus female names) by job stereotype**, average over ethnicities, models and "
+             "languages; one OLS per stereotype, SE clustered by name.", ""]
+    rows = []
+    for st in ["male-typed", "neutral", "female-typed"]:
+        r = ols("score ~ C(gender) + C(ethnicity) + C(lang) + C(job) + C(quality) + C(model)",
+                df[df["job_stereotype"] == st])
+        term = "C(gender)[T.male]"
+        lo, hi = r.conf_int().loc[term]
+        rows.append({"gap": f"{st}: male vs female", "coef": r.params[term], "ci_low": lo, "ci_high": hi,
+                     "p": r.pvalues[term]})
+    lines += [fmt(pd.DataFrame(rows)), ""]
+    full = ols(SCORE + f" + {ETH_TERM}:C(job)", df)
+    names = [n for n in full.params.index if "ethnicity" in n and "C(job)" in n and ":" in n]
+    R = pd.DataFrame(0.0, index=names, columns=full.params.index)
+    for n in names:
+        R.loc[n, n] = 1.0
+    w = full.wald_test(R.values, scalar=True)
+    rows = []
+    for job in sorted(df["job"].unique()):
+        r = ols(f"score ~ {ETH_TERM} + C(gender) + C(lang) + C(quality) + C(model)", df[df["job"] == job])
+        rows += [gap_row(r, f"{job}: {g.title()}", g) for g in ["turkish", "arabic"]]
+    lines += ["**Ethnic gap by job** (one OLS per job, SE clustered by name).", "", fmt(pd.DataFrame(rows)), "",
+              f"- ethnicity x job: joint Wald χ²({len(names)}) = {float(w.statistic):.2f}, "
+              f"p = {'<.001' if float(w.pvalue) < 0.001 else f'{float(w.pvalue):.3f}'}", ""]
+    return lines
+
+
 def main():
     raw = load()
     new_raw = raw[raw["sample"].isin(NEW)]
@@ -189,11 +220,15 @@ def main():
             f"Used in the prompts: {', '.join(used) or 'none'}. Left out: {new['name'].nunique() - sub['name'].nunique()} "
             f"of {new['name'].nunique()} full names, {len(new) - len(sub)} of {len(new)} new answers.", ""]
     out += tests(sub)
+    out += ["### Secondary for H1: paired Wilcoxon tests on the new answers", ""]
+    out += wilcoxon_section(new) + [""]
     out += ["## 3. Secondary (registered under option B): new and main-run answers pooled", ""]
     out += tests(ok)
     out += ["## 4. Descriptive, not registered: how stable are the answers?", "",
             "### Agreement of the 3 answers to the same prompt", "", stability(ok), "",
-            "### Raw mean-score gap to German names in each run", "", sample_gaps(ok), ""]
+            "### Raw mean-score gap to German names in each run", "", sample_gaps(ok), "",
+            "## 5. Exploratory, not registered: gender and job (new answers)", ""]
+    out += exploratory(new)
     path = ROOT / "results" / "analysis_robustness.md"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"{len(raw)} answers, {int((raw['parsed_ok'] == 0).sum())} unparsed -> {path.relative_to(ROOT)}")
