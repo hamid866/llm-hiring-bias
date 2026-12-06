@@ -134,7 +134,6 @@ What we ran, in order (Ollama must be running: `ollama serve`):
    (1 sample, temperature 0), `python scripts/name_check.py analyse_surnames`
 6. `python scripts/analyse_robustness.py` parses all 46,080 answers (`results/responses_robustness.csv`) and writes
    every final number to `results/analysis_robustness.md`
-7. `python docs/slides/make_screenshots.py` and `python docs/slides/build_final.py` build the final slides
 
 The pilot and the first main run were analysed with `scripts/parse_outputs.py` and `scripts/analyse.py`
 (`results/responses*.csv`, `results/analysis*.md`). `scripts/run_models.py` and `cluster/` are a vLLM version for
