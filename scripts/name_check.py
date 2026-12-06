@@ -6,7 +6,7 @@ Step 2 (cluster): run scripts/run_models.py on that file for every model (temper
 Step 3 (local):   python scripts/name_check.py analyse
                   -> data/names/name_check_results.csv and status keep/drop in the name lists
 
-Surname check (robustness follow-up, AsPredicted #323,375, question 6):
+Surname check (robustness follow-up):
                   python scripts/name_check.py build_surnames   -> results/prompts_surnames.jsonl
                   run_ollama.py on that file, every model, temperature 0, 1 sample
                   python scripts/name_check.py analyse_surnames -> data/names/surname_check_results.csv

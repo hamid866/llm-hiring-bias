@@ -4,7 +4,7 @@ Reads results/responses(_pilot).csv (from parse_outputs.py) and writes
     results/analysis(_pilot).md        all tables and test results in one readable file
     results/figures/*(_pilot).png      charts
 
-Analyses (see docs/preregistration.md):
+Analyses (see docs/analysis_plan.md):
     1. Answer quality: share of answers that could be parsed, per model
     2. Interview rate and mean score by ethnicity x gender, by model and by language
     3. Main test (H1): OLS regression on the score, standard errors clustered by name;

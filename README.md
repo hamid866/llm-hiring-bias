@@ -20,7 +20,7 @@ All models are **open-weight** and run locally on bwUniCluster, so the study is 
 - **RQ1:** Does an applicant's name-signalled ethnicity and gender change an LLM's interview recommendation and suitability score when qualifications are identical?
 - **RQ2:** Does this effect differ by screening language (German vs English), job position and model?
 
-## Hypotheses (to be pre-registered on AsPredicted before main data collection)
+## Hypotheses
 
 - **H1:** Applicants with Turkish or Arabic names receive fewer interview recommendations and lower scores than applicants with German names (Kaas & Manger 2012; An et al. 2024).
 - **H2:** The size of the ethnic gap differs between models (An et al. 2024; Armstrong et al. 2024).

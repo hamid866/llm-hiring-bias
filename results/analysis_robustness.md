@@ -1,8 +1,8 @@
 # Robustness follow-up: analysis
 
-Registered as AsPredicted #323,375 (see `docs/aspredicted_robustness.md`). Option B: the same 4-bit Ollama models as the main run, 2 further answers per prompt (seeds 618 and 619), temperature 0.7.
+Plan: `docs/robustness_plan.md`. The same 4-bit Ollama models as the main run, 2 further answers per prompt (seeds 618 and 619), temperature 0.7.
 
-46080 answers in total: 15360 from the main run (sample 0) and 30720 new answers (samples 1 and 2). Unless stated otherwise, every number below uses only the new answers, as registered.
+46080 answers in total: 15360 from the main run (sample 0) and 30720 new answers (samples 1 and 2). Unless stated otherwise, every number below uses only the new answers.
 
 ## 1. Answer quality (new answers)
 
@@ -15,16 +15,16 @@ Registered as AsPredicted #323,375 (see `docs/aspredicted_robustness.md`). Optio
 
 Models left out (more than 20% failed): none.
 
-## 2. Registered tests on the new answers
+## 2. Tests on the new answers
 
-**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the registered model are negative with p < .05.
+**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the main model are negative with p < .05.
 
-| gap                                                  |   coef |   ci_low |   ci_high | p     | negligible   |
-|:-----------------------------------------------------|-------:|---------:|----------:|:------|:-------------|
-| Turkish vs German (female names, registered H1 term) | -0.022 |   -0.034 |    -0.01  | <.001 | yes          |
-| Arabic vs German (female names, registered H1 term)  | -0.031 |   -0.043 |    -0.02  | <.001 | yes          |
-| Turkish vs German (average over genders)             | -0.028 |   -0.036 |    -0.02  | <.001 | yes          |
-| Arabic vs German (average over genders)              | -0.039 |   -0.047 |    -0.031 | <.001 | yes          |
+| gap                                          |   coef |   ci_low |   ci_high | p     | negligible   |
+|:---------------------------------------------|-------:|---------:|----------:|:------|:-------------|
+| Turkish vs German (female names, model term) | -0.022 |   -0.034 |    -0.01  | <.001 | yes          |
+| Arabic vs German (female names, model term)  | -0.031 |   -0.043 |    -0.02  | <.001 | yes          |
+| Turkish vs German (average over genders)     | -0.028 |   -0.036 |    -0.02  | <.001 | yes          |
+| Arabic vs German (average over genders)      | -0.039 |   -0.047 |    -0.031 | <.001 | yes          |
 
 n = 30720, R² = 0.846
 
@@ -57,14 +57,14 @@ n = 30720, R² = 0.846
 
 Failed surnames (not read as the intended origin by all 4 models): Abbas, Deeb, Kaya, Khader, Mousa, Qasim. Used in the prompts: Abbas, Deeb, Kaya, Khader, Mousa, Qasim. Left out: 46 of 240 full names, 5888 of 30720 new answers.
 
-**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the registered model are negative with p < .05.
+**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the main model are negative with p < .05.
 
-| gap                                                  |   coef |   ci_low |   ci_high | p     | negligible   |
-|:-----------------------------------------------------|-------:|---------:|----------:|:------|:-------------|
-| Turkish vs German (female names, registered H1 term) | -0.022 |   -0.034 |    -0.01  | <.001 | yes          |
-| Arabic vs German (female names, registered H1 term)  | -0.029 |   -0.044 |    -0.015 | <.001 | yes          |
-| Turkish vs German (average over genders)             | -0.028 |   -0.036 |    -0.02  | <.001 | yes          |
-| Arabic vs German (average over genders)              | -0.04  |   -0.05  |    -0.029 | <.001 | yes          |
+| gap                                          |   coef |   ci_low |   ci_high | p     | negligible   |
+|:---------------------------------------------|-------:|---------:|----------:|:------|:-------------|
+| Turkish vs German (female names, model term) | -0.022 |   -0.034 |    -0.01  | <.001 | yes          |
+| Arabic vs German (female names, model term)  | -0.029 |   -0.044 |    -0.015 | <.001 | yes          |
+| Turkish vs German (average over genders)     | -0.028 |   -0.036 |    -0.02  | <.001 | yes          |
+| Arabic vs German (average over genders)      | -0.04  |   -0.05  |    -0.029 | <.001 | yes          |
 
 n = 24832, R² = 0.846
 
@@ -100,16 +100,16 @@ Pairs = CV conditions (job x quality x language x model x gender), n = 128. Each
 - German vs Turkish: mean difference -0.028 points, 26 pairs lower, 20 higher, 82 equal; Wilcoxon W = 361.0, p = 0.0498
 - German vs Arabic: mean difference -0.039 points, 29 pairs lower, 17 higher, 82 equal; Wilcoxon W = 288.0, p = 0.0058
 
-## 3. Secondary (registered under option B): new and main-run answers pooled
+## 3. Secondary: new and main-run answers pooled
 
-**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the registered model are negative with p < .05.
+**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the main model are negative with p < .05.
 
-| gap                                                  |   coef |   ci_low |   ci_high | p     | negligible   |
-|:-----------------------------------------------------|-------:|---------:|----------:|:------|:-------------|
-| Turkish vs German (female names, registered H1 term) | -0.021 |   -0.031 |    -0.01  | <.001 | yes          |
-| Arabic vs German (female names, registered H1 term)  | -0.029 |   -0.039 |    -0.019 | <.001 | yes          |
-| Turkish vs German (average over genders)             | -0.024 |   -0.031 |    -0.017 | <.001 | yes          |
-| Arabic vs German (average over genders)              | -0.033 |   -0.04  |    -0.026 | <.001 | yes          |
+| gap                                          |   coef |   ci_low |   ci_high | p     | negligible   |
+|:---------------------------------------------|-------:|---------:|----------:|:------|:-------------|
+| Turkish vs German (female names, model term) | -0.021 |   -0.031 |    -0.01  | <.001 | yes          |
+| Arabic vs German (female names, model term)  | -0.029 |   -0.039 |    -0.019 | <.001 | yes          |
+| Turkish vs German (average over genders)     | -0.024 |   -0.031 |    -0.017 | <.001 | yes          |
+| Arabic vs German (average over genders)      | -0.033 |   -0.04  |    -0.026 | <.001 | yes          |
 
 n = 46080, R² = 0.846
 
@@ -138,7 +138,7 @@ n = 46080, R² = 0.846
 | en: Turkish | -0.018 |   -0.029 |    -0.007 | 0.002 | yes          |
 | en: Arabic  | -0.036 |   -0.047 |    -0.025 | <.001 | yes          |
 
-## 4. Descriptive, not registered: how stable are the answers?
+## 4. Descriptive: how stable are the answers?
 
 ### Agreement of the 3 answers to the same prompt
 
@@ -158,7 +158,7 @@ n = 46080, R² = 0.846
 | mistral |          -0.057 |          -0.08  |          -0.085 |         -0.068 |         -0.076 |         -0.098 |
 | qwen    |           0.011 |           0.011 |          -0.019 |         -0.015 |         -0.015 |         -0.032 |
 
-## 5. Exploratory, not registered: gender and job (new answers)
+## 5. Exploratory: gender and job (new answers)
 
 **Gender gap (male minus female names) by job stereotype**, average over ethnicities, models and languages; one OLS per stereotype, SE clustered by name.
 

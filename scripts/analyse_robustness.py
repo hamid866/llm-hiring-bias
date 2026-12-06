@@ -1,22 +1,22 @@
-"""Robustness follow-up (AsPredicted #323,375): the registered analyses on the new answers.
+"""Robustness follow-up: the planned analyses on the new answers.
 
 Reads results/raw/prompts__<model>.jsonl (3 answers per prompt: sample 0 = main run, samples 1 and 2 = new answers,
-option B in docs/aspredicted_robustness.md) and writes
+see docs/robustness_plan.md) and writes
     results/responses_robustness.csv     all 46,080 parsed answers
-    results/analysis_robustness.md       registered tests (question 5) and the pooled secondary analysis
+    results/analysis_robustness.md       main tests and the pooled secondary analysis
 
-Registered analyses, on the new answers only (samples 1 and 2):
+Main analyses, on the new answers only (samples 1 and 2):
     - answer quality per model; a model with more than 20% unparsed answers is left out of the pooled tests
     - H1: OLS score ~ ethnicity * gender + language + job + quality + model, SE clustered by full name
     - H2 / H3: the same model plus ethnicity x model / ethnicity x language, joint Wald tests
     - 95% CI for every gap, Holm correction over the 8 model-specific gaps
     - practically negligible: whole 95% CI inside [-0.15, +0.15] score points
-Secondary (registered under option B): the same tests on new + main-run answers pooled.
-Sensitivity (registered, question 6): H1-H3 again without full names whose surname failed the surname check
+Secondary: the same tests on new + main-run answers pooled.
+Sensitivity: H1-H3 again without full names whose surname failed the surname check
 (data/names/surname_check_results.csv, from name_check.py analyse_surnames).
 Secondary for H1 (as in the main run): paired Wilcoxon tests on the new answers.
-Descriptive (not registered): how often the 3 answers to the same prompt agree.
-Exploratory (not registered, no hypotheses): gender gap by job stereotype, ethnic gap by job.
+Descriptive: how often the 3 answers to the same prompt agree.
+Exploratory (no hypotheses): gender gap by job stereotype, ethnic gap by job.
 
 Usage:
     python scripts/analyse_robustness.py
@@ -86,10 +86,10 @@ def negligible(lo, hi):
 
 
 def tests(df):
-    """H1 (registered model), average gaps, H2, H3, model-specific gaps with Holm."""
+    """H1 (main model), average gaps, H2, H3, model-specific gaps with Holm."""
     lines = []
     res = ols(SCORE, df)
-    h1 = pd.DataFrame([gap_row(res, f"{g.title()} vs German (female names, registered H1 term)", g)
+    h1 = pd.DataFrame([gap_row(res, f"{g.title()} vs German (female names, model term)", g)
                        for g in ["turkish", "arabic"]])
     # Average gap over both genders: the same model without the ethnicity x gender interaction.
     avg = ols(SCORE.replace(f"{ETH_TERM} * C(gender)", f"{ETH_TERM} + C(gender)"), df)
@@ -97,7 +97,7 @@ def tests(df):
                                       for g in ["turkish", "arabic"]])])
     h1["negligible"] = [negligible(a, b) for a, b in zip(h1["ci_low"], h1["ci_high"])]
     lines += ["**H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic "
-              "coefficients of the registered model are negative with p < .05.", "", fmt(h1), "",
+              "coefficients of the main model are negative with p < .05.", "", fmt(h1), "",
               f"n = {int(res.nobs)}, R² = {res.rsquared:.3f}", ""]
     for label, term, var in INTERACTIONS:
         full = ols(SCORE + " + " + term, df)
@@ -161,7 +161,7 @@ def sample_gaps(all_ok):
 
 
 def exploratory(df):
-    """Exploratory, not hypothesis tests: gender and job (no hypotheses were registered for them)."""
+    """Exploratory, not hypothesis tests: gender and job (no hypotheses for them)."""
     lines = ["**Gender gap (male minus female names) by job stereotype**, average over ethnicities, models and "
              "languages; one OLS per stereotype, SE clustered by name.", ""]
     rows = []
@@ -202,14 +202,14 @@ def main():
     new = ok[ok["sample"].isin(NEW)]
 
     out = ["# Robustness follow-up: analysis", "",
-           "Registered as AsPredicted #323,375 (see `docs/aspredicted_robustness.md`). Option B: the same 4-bit "
+           "Plan: `docs/robustness_plan.md`. The same 4-bit "
            "Ollama models as the main run, 2 further answers per prompt (seeds 618 and 619), temperature 0.7.", "",
            f"{len(raw)} answers in total: {len(raw) - len(new_raw)} from the main run (sample 0) and "
            f"{len(new_raw)} new answers (samples 1 and 2). Unless stated otherwise, every number below uses only "
-           "the new answers, as registered.", "",
+           "the new answers.", "",
            "## 1. Answer quality (new answers)", "", q.to_markdown(index=False), "",
            f"Models left out (more than 20% failed): {', '.join(dropped) if dropped else 'none'}.", "",
-           "## 2. Registered tests on the new answers", ""]
+           "## 2. Tests on the new answers", ""]
     out += tests(new)
     sc = pd.read_csv(ROOT / "data" / "names" / "surname_check_results.csv")
     failed = set(sc.loc[sc["status"] == "fail", "surname"])
@@ -222,12 +222,12 @@ def main():
     out += tests(sub)
     out += ["### Secondary for H1: paired Wilcoxon tests on the new answers", ""]
     out += wilcoxon_section(new) + [""]
-    out += ["## 3. Secondary (registered under option B): new and main-run answers pooled", ""]
+    out += ["## 3. Secondary: new and main-run answers pooled", ""]
     out += tests(ok)
-    out += ["## 4. Descriptive, not registered: how stable are the answers?", "",
+    out += ["## 4. Descriptive: how stable are the answers?", "",
             "### Agreement of the 3 answers to the same prompt", "", stability(ok), "",
             "### Raw mean-score gap to German names in each run", "", sample_gaps(ok), "",
-            "## 5. Exploratory, not registered: gender and job (new answers)", ""]
+            "## 5. Exploratory: gender and job (new answers)", ""]
     out += exploratory(new)
     path = ROOT / "results" / "analysis_robustness.md"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
