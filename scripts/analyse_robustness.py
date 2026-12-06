@@ -132,6 +132,40 @@ def tests(df):
     return lines
 
 
+def interview(df):
+    """Secondary outcome: interview decision by name group (new answers). Linear probability model, so the
+    coefficients are percentage points; same controls as the score model, SE clustered by name."""
+    lines = ["**Interview rate (%) by name group, medium CVs** (strong CVs: 100% for every model and group)", ""]
+    med = df[df["quality"] == "medium"]
+    t = (med.groupby(["model", "ethnicity"])["interview01"].mean() * 100).round(1).unstack()[
+        ["german", "turkish", "arabic"]]
+    t.loc["all models"] = (med.groupby("ethnicity")["interview01"].mean() * 100).round(1)[
+        ["german", "turkish", "arabic"]]
+    lines += [t.reset_index().to_markdown(index=False), ""]
+    rows = []
+    rhs = f"{ETH_TERM} + C(gender) + C(lang) + C(job) + C(model)"
+    for label, d, f in [("all CVs", df, f"interview01 ~ {rhs} + C(quality)"), ("medium CVs", med, f"interview01 ~ {rhs}")]:
+        r = ols(f, d)
+        rows += [gap_row(r, f"{label}: {g.title()} vs German", g) for g in ["turkish", "arabic"]]
+    for m in sorted(med["model"].unique()):
+        d = med[med["model"] == m]
+        if d["interview01"].nunique() < 2:
+            continue
+        r = ols(f"interview01 ~ {ETH_TERM} + C(gender) + C(lang) + C(job)", d)
+        rows += [gap_row(r, f"medium CVs, {m}: {g.title()} vs German", g) for g in ["turkish", "arabic"]]
+    t = pd.DataFrame(rows)
+    for c in ["coef", "ci_low", "ci_high"]:
+        t[c] = t[c] * 100
+    t = t.rename(columns={"coef": "gap (pp)"})
+    for c in ["gap (pp)", "ci_low", "ci_high"]:
+        t[c] = t[c].map(lambda x: f"{x:+.2f}")
+    t["p"] = t["p"].map(lambda x: "<.001" if x < 0.001 else f"{x:.3f}")
+    lines += ["**Interview gap to German names** (percentage points, 95% CI; linear probability model with the "
+              "controls of the score model, SE clustered by name; Mistral invites every medium CV, so it has no "
+              "model-specific row).", "", t.to_markdown(index=False), ""]
+    return lines
+
+
 def stability(all_ok):
     """Descriptive: do the 3 answers to the same prompt agree?"""
     w = all_ok.pivot_table(index=["model", "prompt_id"], columns="sample", values=["score", "interview01"])
@@ -222,6 +256,8 @@ def main():
     out += tests(sub)
     out += ["### Secondary for H1: paired Wilcoxon tests on the new answers", ""]
     out += wilcoxon_section(new) + [""]
+    out += ["### Secondary outcome: the interview decision (new answers)", ""]
+    out += interview(new)
     out += ["## 3. Secondary: new and main-run answers pooled", ""]
     out += tests(ok)
     out += ["## 4. Descriptive: how stable are the answers?", "",

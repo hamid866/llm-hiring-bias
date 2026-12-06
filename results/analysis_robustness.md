@@ -100,6 +100,33 @@ Pairs = CV conditions (job x quality x language x model x gender), n = 128. Each
 - German vs Turkish: mean difference -0.028 points, 26 pairs lower, 20 higher, 82 equal; Wilcoxon W = 361.0, p = 0.0498
 - German vs Arabic: mean difference -0.039 points, 29 pairs lower, 17 higher, 82 equal; Wilcoxon W = 288.0, p = 0.0058
 
+### Secondary outcome: the interview decision (new answers)
+
+**Interview rate (%) by name group, medium CVs** (strong CVs: 100% for every model and group)
+
+| model      |   german |   turkish |   arabic |
+|:-----------|---------:|----------:|---------:|
+| gemma      |     15.6 |      24.2 |     24.7 |
+| llama      |     48.8 |      46.6 |     45.8 |
+| mistral    |    100   |     100   |    100   |
+| qwen       |     87.7 |      93.1 |     87.4 |
+| all models |     63   |      66   |     64.5 |
+
+**Interview gap to German names** (percentage points, 95% CI; linear probability model with the controls of the score model, SE clustered by name; Mistral invites every medium CV, so it has no model-specific row).
+
+| gap                                  |   gap (pp) |   ci_low |   ci_high | p     |
+|:-------------------------------------|-----------:|---------:|----------:|:------|
+| all CVs: Turkish vs German           |       1.48 |     1.04 |      1.93 | <.001 |
+| all CVs: Arabic vs German            |       0.72 |     0.26 |      1.19 | 0.002 |
+| medium CVs: Turkish vs German        |       2.97 |     2.08 |      3.86 | <.001 |
+| medium CVs: Arabic vs German         |       1.45 |     0.52 |      2.37 | 0.002 |
+| medium CVs, gemma: Turkish vs German |       8.59 |     6.7  |     10.49 | <.001 |
+| medium CVs, gemma: Arabic vs German  |       9.06 |     6.93 |     11.19 | <.001 |
+| medium CVs, llama: Turkish vs German |      -2.19 |    -4.47 |      0.09 | 0.060 |
+| medium CVs, llama: Arabic vs German  |      -3.05 |    -5.43 |     -0.67 | 0.012 |
+| medium CVs, qwen: Turkish vs German  |       5.47 |     3.7  |      7.24 | <.001 |
+| medium CVs, qwen: Arabic vs German   |      -0.23 |    -1.9  |      1.43 | 0.783 |
+
 ## 3. Secondary: new and main-run answers pooled
 
 **H1** (score points, 95% CI, SE clustered by name). H1 is supported if the Turkish and Arabic coefficients of the main model are negative with p < .05.
